@@ -46,9 +46,16 @@ CFG = {
     "name": "Ankit Singh",
     "tagline": "I build AI tools for chat, money and network security.",
     # Repos shown as cards, in order. Empty list = pinned repos, then most starred.
-    "featured": ["Content-Chat-Bot", "Expense-tracker", "NetShield-ai", "ai-revenue-recovery"],
+    "featured": ["ai-revenue-recovery", "NetShield-ai", "GhostAudit", "GoalGuard-ai"],
     "max_repos": 4,
     "portrait": True,  # uses assets/portrait.* when present
+}
+
+PROJECTS = {
+    "ai-revenue-recovery": ("Revenue Recovery", "Payment recovery", "Classifies failed payments and previews bounded recovery actions.", "recovery", "#58DAB2"),
+    "NetShield-ai": ("NetShield AI", "Network security", "Detects unusual network traffic and raises real-time threat alerts.", "shield", "#38BDF8"),
+    "GhostAudit": ("GhostAudit", "Data auditing", "Traces account evidence for the HackerRank ghost-data challenge.", "audit", "#A78BFA"),
+    "GoalGuard-ai": ("GoalGuard AI", "Agent spending", "Checks proposed purchases against an owner-approved budget.", "guard", "#78DCCA"),
 }
 
 C = {
@@ -203,7 +210,7 @@ class Card:
         self.chars[font].update(s)
         self.used.add(font)
         return self.add(
-            f'<text x="{x:g}" y="{y:g}"{anim(d, "f", "f" + font)} font-size="{size:g}" '
+            f'<text x="{x:g}" y="{y:g}"{anim(None, "f", "f" + font)} font-size="{size:g}" '
             f'fill="{fill}" text-anchor="{anchor}"{extra}>{html.escape(s)}</text>')
 
     def surface(self, fill=None, stroke=None, r=16) -> "Card":
@@ -343,61 +350,39 @@ def portrait_uri() -> str | None:
 # --------------------------------------------------------------------------
 # Cards. `t` is the base delay so the whole page plays top to bottom.
 # --------------------------------------------------------------------------
-def hero(data: dict, t: float) -> Card:
-    name, tagline, login = data.get("name") or CFG["name"], CFG["tagline"], data["login"]
-    c = Card("hero", W, 280, f"{name}. {tagline}")
-    aurora.sky(c)
-    aurora.orbits(c)
-    img = portrait_uri()
-    avail = (670 if img else 860) - 56 - 24
-    c.pulse(61, 66, 4.5, C["accent"], t + 0.2)
-    c.text(76, 71, f"NEURAL LAB   /   @{login}", "b", 18, C["muted"], d=t + 0.1)
-
-    size = 100
-    while size > 48 and text_width("d", name, size) > avail:
-        size -= 2
-    c.text(56, 168, name, "d", size, C["ink"], d=t + 0.25)
-    c.sweep(56, 190, 96, 4, C["accent"], t + 0.7, rx=2)
-
-    ts = 20
-    while ts > 13 and text_width("s", tagline, ts) > avail:
-        ts -= 0.5
-    c.text(56, 236, tagline, "s", ts, C["ink"], d=t + 0.9)
-
-    if img:
-        cx, cy, r = 770, 140, 78
-        circ = 2 * math.pi * (r + 12)
-        c.add(f'<defs><clipPath id="cp"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath></defs>')
-        c.add(f'<g{anim(t + 0.5)}><image href="{img}" x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" '
-              f'clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"/></g>')
-        c.add(f'<circle cx="{cx}" cy="{cy}" r="{r + 12}" fill="none" stroke="{C["accent"]}" stroke-width="2" '
-              f'transform="rotate(-90 {cx} {cy})"{anim(t + 0.3, "ring", extra_style=f"--len:{circ:.1f};")}'
-              f' stroke-dasharray="{circ:.1f}"/>')
-    return c
-
-
-def mobile_hero(data: dict) -> Card:
+def hero(data: dict, repos: list[dict], mobile=False) -> Card:
     name = data.get("name") or CFG["name"]
-    c = Card("hero-mobile", 400, 228, f"{name}. {CFG['tagline']}")
-    c.add('<defs><clipPath id="frame"><rect width="400" height="228" rx="14"/></clipPath></defs>'
-          '<g clip-path="url(#frame)"><g transform="translate(-310 0) scale(.85)">')
-    aurora.sky(c)
-    c.add('</g><g transform="translate(42 -4) scale(.40)">')
-    aurora.orbits(c)
+    w, h = (400, 252) if mobile else (W, 348)
+    c = Card("hero-mobile" if mobile else "hero", w, h, f"{name}. {CFG['tagline']}")
+    c.add(f'<defs><clipPath id="frame"><rect width="{w}" height="{h}" rx="14"/></clipPath></defs>'
+          '<g clip-path="url(#frame)">')
+    c.add('<g transform="translate(-196 0) scale(.85)">' if mobile else '<g>')
+    aurora.sky(c, animated=not STATIC)
     c.add('</g>')
-    img = portrait_uri()
-    if img:
-        c.add('<defs><clipPath id="avatar"><circle cx="350" cy="52" r="31"/></clipPath></defs>'
-              f'<image href="{img}" x="319" y="21" width="62" height="62" '
-              'clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>')
-    c.text(22, 46, f"NEURAL LAB   /   @{data['login']}", "b", 15, C["ink"])
-    size = 67
-    while size > 24 and text_width("d", name, size) > 356:
-        size -= 1
-    c.text(22, 130, name, "d", size, C["ink"])
-    c.sweep(23, 146, 48, 3, C["accent"], .2, rx=1.5)
-    for i, line in enumerate(wrap("s", CFG["tagline"], 19, 350, 2)):
-        c.text(22, 181 + i * 25, line, "s", 19, C["ink"])
+    if mobile:
+        c.add('<rect width="400" height="252" fill="url(#shade)"/>')
+    c.add('<g transform="translate(325 60) scale(.52)">' if mobile else '<g transform="translate(722 148)">')
+    aurora.core(c)
+    c.add('</g>')
+    x = 20 if mobile else 42
+    portrait = portrait_uri()
+    if portrait:
+        c.add(f'<defs><clipPath id="avatar"><circle cx="{x+12}" cy="40" r="12"/></clipPath></defs>'
+              f'<image href="{portrait}" x="{x}" y="28" width="24" height="24" clip-path="url(#avatar)"/>')
+    c.text(x + (33 if portrait else 0), 45, f"NEURAL LAB  /  @{data['login']}", "b", 14, "#EDF6FF")
+    c.text(x, 149 if mobile else 155, name, "b", 46 if mobile else 68, "#EDF6FF")
+    for i, line in enumerate(wrap("s", CFG["tagline"], 17 if mobile else 21, 335 if mobile else 465, 2)):
+        c.text(x, (185 if mobile else 198) + i * 26, line, "s", 17 if mobile else 21, "#EDF6FF")
+    if not mobile:
+        c.add('<rect y="297" width="900" height="51" fill="#080E1C"/>')
+        for i, repo in enumerate(repos):
+            node_x = 39 + i * 217
+            title, _, _, _, color = project_info(repo)
+            if i:
+                aurora.neural_path(c, f"M{node_x-66} 321h36l10 -5 18 5", "#7595bd")
+            c.add(f'<circle cx="{node_x}" cy="321" r="7" fill="{color}" opacity=".19"/>'
+                  f'<circle cx="{node_x}" cy="321" r="3" fill="{color}"/>')
+            c.text(node_x + 12, 326, title, "s", 15, "#EDF6FF")
     return c.add('</g>')
 
 
@@ -480,29 +465,25 @@ def icon_fork(x, y, color):
             f'<path d="M3 3.8V5.4Q3 6.8 4.5 6.8H7.5Q9 6.8 9 5.4V3.8M6 6.8V8.2"/></g>')
 
 
-def repo_card(r: dict, idx: int, t: float, count: int) -> Card:
-    c = Card(f"repo-{slug(r['name'])}", 600, 106, r["name"])
-    c.surface()
-    aurora.constellation(c, 481, 33, idx, count)
-    size = 38
-    while size > 15 and text_width("d", r["name"], size) > 445:
-        size -= 1
-    c.text(24, 52, r["name"], "d", size, C["ink"])
-    y = 83
-    d = t + 0.5
-    lang = r.get("language")
-    x = 24
-    if lang:
-        col = LANG_COLORS.get(lang, C["muted"])
-        c.add(f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{col}"{anim(d)}/>')
-        c.text(x + 16, y, lang, "s", 13, C["ink"], d=d)
-        x += 16 + text_width("s", lang, 13) + 28
-    c.add(f'<g{anim(d)}>{icon_star(x, y - 11, C["muted"])}</g>')
-    stars = str(r.get("stars", 0))
-    c.text(x + 18, y, stars, "s", 13, C["ink"], d=d)
-    x += 18 + text_width("s", stars, 13) + 24
-    c.add(f'<g{anim(d)}>{icon_fork(x, y - 11, C["muted"])}</g>')
-    c.text(x + 18, y, str(r.get("forks", 0)), "s", 13, C["ink"], d=d)
+def project_info(repo):
+    return PROJECTS.get(repo["name"], (repo["name"], "Repository", repo.get("description") or "",
+                                        "guard", C["accent"]))
+
+
+def repo_card(repo: dict) -> Card:
+    title, category, desc, kind, color = project_info(repo)
+    c = Card(f"repo-{slug(repo['name'])}", 320, 202, f"{title}. {desc}")
+    c.surface(r=12)
+    aurora.project_art(c, kind, color)
+    c.add(f'<rect x="18" y="24" width="16" height="2" fill="{color}"/>')
+    c.text(18, 53, category.upper(), "b", 13, C["muted"])
+    c.text(18, 103, title, "b", 29, C["ink"])
+    for k, line in enumerate(wrap("s", desc, 15, 283, 3)):
+        c.text(18, 129 + k * 19, line, "s", 15, C["muted"])
+    footer = repo.get("language") or ""
+    if "stars" in repo:
+        footer += f"   ·   Stars {repo['stars']}   ·   Forks {repo['forks']}"
+    c.text(18, 186, footer or "HackerRank challenge", "s", 13, C["muted"])
     return c
 
 
@@ -563,6 +544,10 @@ def slug(s: str) -> str:
 
 def pick_repos(data: dict) -> list[dict]:
     by_name = {r["name"]: r for r in data["repos"]}
+    # Verified submission, hosted as a challenge rather than a public profile repo.
+    if "GhostAudit" in CFG["featured"] and data["login"] == CFG["login"]:
+        by_name.setdefault("GhostAudit", {"name": "GhostAudit", "url":
+            "https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists"})
     names = [n for n in CFG["featured"] if n in by_name] or [n for n in data.get("pinned", []) if n in by_name]
     if not names:
         names = [r["name"] for r in sorted(data["repos"], key=lambda r: -r.get("stars", 0))]
@@ -573,22 +558,26 @@ def readme(data: dict, tiles: list[tuple[str, str]], repos: list[dict], alts: li
     name = data.get("name") or CFG["name"]
     out = ["<!-- Generated by scripts/render_cards.py. Edits here are overwritten. -->",
            f'<p align="center">\n  <picture><source media="(max-width: 540px)" srcset="cards/hero-mobile.svg"><img src="cards/hero.svg" width="100%" alt="{html.escape(name)}: {html.escape(CFG["tagline"])}"></picture>\n</p>',
-           '<h2>GitHub snapshot</h2>',
-           f'<p>Through {fmt_date(dt.date.fromisoformat(data["to"]))}</p>',
-           '<p align="center">']
-    for i, (url, alt) in enumerate(tiles, 1):
-        out.append(f'  <a href="{url}"><img src="cards/tile-{i}.svg" width="285" alt="{html.escape(alt)}"></a>')
+           '<h2>Project constellation</h2>', '<p align="center">']
+    for index, repo in enumerate(repos):
+        if index and index % 2 == 0:
+            out.append('</p><p align="center">')
+        title, _, desc, _, _ = project_info(repo)
+        label = f"{title}. {desc}" + (" Open challenge brief." if "stars" not in repo else " Open repository.")
+        out.append(f'<a href="{html.escape(repo["url"])}"><img src="cards/repo-{slug(repo["name"])}.svg" '
+                   f'width="320" alt="{html.escape(label)}"></a>')
     out.append("</p>")
-    if repos:
-        out.append("<h2>Project constellation</h2>")
-    for r in repos:
-        name = html.escape(r["name"])
-        url = html.escape(r["url"], quote=True)
-        meta = f"{r.get('language') or 'Language unspecified'}, stars {r['stars']}, forks {r['forks']}"
-        out.append(f'<p><a href="{url}"><img src="cards/repo-{slug(r["name"])}.svg" '
-                   f'width="600" alt="{name} ({meta})"></a></p>')
-        if r.get("description"):
-            out.append(f'<p>{html.escape(r["description"])}</p>')
+    out.append(f'<h2>GitHub snapshot</h2><p>Through {fmt_date(dt.date.fromisoformat(data["to"]))}</p>')
+    out.append('<p align="center">')
+    for i, (url, alt) in enumerate(tiles, 1):
+        out.append(f'<a href="{html.escape(url)}"><img src="cards/tile-{i}.svg" width="32%" alt="{html.escape(alt)}"></a>')
+    out.append("</p>")
+    out.append('<details><summary>Project descriptions and snapshot figures</summary><ul>')
+    for repo in repos:
+        title, _, desc, _, _ = project_info(repo)
+        out.append(f'<li><a href="{html.escape(repo["url"])}">{html.escape(title)}</a> · {html.escape(repo.get("description") or desc)}</li>')
+    out.extend(f'<li>{html.escape(alt)}</li>' for _, alt in tiles)
+    out.append('</ul></details>')
     out.append("<h2>Contribution activity</h2>")
     out.append(f'<p>{html.escape(alts[0])}</p>')
     out.append('<p><img src="cards/activity.svg" width="100%" alt="Monthly contribution chart"></p>')
@@ -610,7 +599,7 @@ def main() -> None:
     top = sorted(langs, key=lambda k: -langs[k])
     base = f"https://github.com/{login}"
 
-    t_hero = t_tiles = t_chart = t_repos = t_graph = 0.0
+    t_tiles = t_chart = t_graph = 0.0
 
     tile_specs = [
         ("Projects", str(len(data["repos"])), "public repositories", f"{base}?tab=repositories"),
@@ -618,13 +607,12 @@ def main() -> None:
         ("Languages", str(len(langs)), ", ".join(top[:3]) or "none yet",
          f"{base}?tab=repositories" + (f"&language={quote(top[0].lower())}" if top else "")),
     ]
-    cards = [hero(data, t_hero), mobile_hero(data)]
+    cards = [hero(data, repos), hero(data, repos, mobile=True)]
     for i, (lab, val, cap, _) in enumerate(tile_specs, 1):
         cards.append(tile(i, lab, val, cap, t_tiles + (i - 1) * 0.18))
     act = activity(st, t_chart)
     cards.append(act)
-    for k, r in enumerate(repos):
-        cards.append(repo_card(r, k, t_repos, len(repos)))
+    cards.extend(repo_card(r) for r in repos)
     gr = graph(days, st, t_graph)
     cards.append(gr)
 
@@ -641,7 +629,11 @@ def main() -> None:
     md = readme(data, [(u, f"{l}: {v} {cp}") for (l, v, cp, u) in tile_specs], repos, [act.label, gr.label], st["months"])
     (ROOT / "README.md").write_text(md, encoding="utf-8")
     if STATIC or os.environ.get("PREVIEW") == "1":
-        page = md.replace('src="cards/', 'src="').replace('srcset="cards/', 'srcset="')
+        page = md
+        for card in cards:
+            source = OUT / f"{card.name}.svg"
+            embedded = base64.b64encode(source.read_bytes()).decode()
+            page = page.replace(f'"cards/{source.name}"', f'"data:image/svg+xml;base64,{embedded}"')
         (OUT / "preview.html").write_text(
             '<!doctype html><html lang="en"><meta charset="utf-8"><title>Neural Lab · Ankit Singh</title>'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'

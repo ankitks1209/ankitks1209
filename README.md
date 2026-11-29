@@ -2,22 +2,29 @@
 <p align="center">
   <picture><source media="(max-width: 540px)" srcset="cards/hero-mobile.svg"><img src="cards/hero.svg" width="100%" alt="Ankit Singh: I build AI tools for chat, money and network security."></picture>
 </p>
-<h2>GitHub snapshot</h2>
-<p>Through Nov 11, 2026</p>
-<p align="center">
-  <a href="https://github.com/ankitks1209?tab=repositories"><img src="cards/tile-1.svg" width="285" alt="Projects: 8 public repositories"></a>
-  <a href="https://github.com/ankitks1209"><img src="cards/tile-2.svg" width="285" alt="Contributions: 93 in the last year"></a>
-  <a href="https://github.com/ankitks1209?tab=repositories&language=python"><img src="cards/tile-3.svg" width="285" alt="Languages: 4 Python, HTML, TypeScript"></a>
-</p>
 <h2>Project constellation</h2>
-<p><a href="https://github.com/ankitks1209/Content-Chat-Bot"><img src="cards/repo-content-chat-bot.svg" width="600" alt="Content-Chat-Bot (HTML, stars 0, forks 1)"></a></p>
-<p>AI-powered content planning chatbot with FastAPI backend, OpenAI integration, local mock fallback, persistent chat history, and Markdown export.</p>
-<p><a href="https://github.com/ankitks1209/Expense-tracker"><img src="cards/repo-expense-tracker.svg" width="600" alt="Expense-tracker (Python, stars 0, forks 0)"></a></p>
-<p>ExpenseBot(Enma) — AI-powered Expense Tracker, Type expenses in plain English. AI extracts the details. Dashboard shows you the trends.</p>
-<p><a href="https://github.com/ankitks1209/NetShield-ai"><img src="cards/repo-netshield-ai.svg" width="600" alt="NetShield-ai (JavaScript, stars 0, forks 0)"></a></p>
-<p>An AI-powered network anomaly detection platform that continuously monitors traffic, predicts intrusions, and generates real-time threat alerts.</p>
-<p><a href="https://github.com/ankitks1209/ai-revenue-recovery"><img src="cards/repo-ai-revenue-recovery.svg" width="600" alt="ai-revenue-recovery (Python, stars 0, forks 0)"></a></p>
-<p>AI-powered failed-payment revenue recovery agent — Phase 1 foundation with synthetic data, classification, bounded recovery policies, and decision preview.</p>
+<p align="center">
+<a href="https://github.com/ankitks1209/ai-revenue-recovery"><img src="cards/repo-ai-revenue-recovery.svg" width="320" alt="Revenue Recovery. Classifies failed payments and previews bounded recovery actions. Open repository."></a>
+<a href="https://github.com/ankitks1209/NetShield-ai"><img src="cards/repo-netshield-ai.svg" width="320" alt="NetShield AI. Detects unusual network traffic and raises real-time threat alerts. Open repository."></a>
+</p><p align="center">
+<a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists"><img src="cards/repo-ghostaudit.svg" width="320" alt="GhostAudit. Traces account evidence for the HackerRank ghost-data challenge. Open challenge brief."></a>
+<a href="https://github.com/ankitks1209/GoalGuard-ai"><img src="cards/repo-goalguard-ai.svg" width="320" alt="GoalGuard AI. Checks proposed purchases against an owner-approved budget. Open repository."></a>
+</p>
+<h2>GitHub snapshot</h2><p>Through Nov 11, 2026</p>
+<p align="center">
+<a href="https://github.com/ankitks1209?tab=repositories"><img src="cards/tile-1.svg" width="32%" alt="Projects: 8 public repositories"></a>
+<a href="https://github.com/ankitks1209"><img src="cards/tile-2.svg" width="32%" alt="Contributions: 93 in the last year"></a>
+<a href="https://github.com/ankitks1209?tab=repositories&amp;language=python"><img src="cards/tile-3.svg" width="32%" alt="Languages: 4 Python, HTML, TypeScript"></a>
+</p>
+<details><summary>Project descriptions and snapshot figures</summary><ul>
+<li><a href="https://github.com/ankitks1209/ai-revenue-recovery">Revenue Recovery</a> · AI-powered failed-payment revenue recovery agent — Phase 1 foundation with synthetic data, classification, bounded recovery policies, and decision preview.</li>
+<li><a href="https://github.com/ankitks1209/NetShield-ai">NetShield AI</a> · An AI-powered network anomaly detection platform that continuously monitors traffic, predicts intrusions, and generates real-time threat alerts.</li>
+<li><a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists">GhostAudit</a> · Traces account evidence for the HackerRank ghost-data challenge.</li>
+<li><a href="https://github.com/ankitks1209/GoalGuard-ai">GoalGuard AI</a> · GoalGuard checks purchase proposals against an owner-confirmed financial plan, protecting bills, a cash buffer and a savings contribution. Approved purchases can continue through PayPal sandbox checkout with exact-cart consent and an audit trail.</li>
+<li>Projects: 8 public repositories</li>
+<li>Contributions: 93 in the last year</li>
+<li>Languages: 4 Python, HTML, TypeScript</li>
+</ul></details>
 <h2>Contribution activity</h2>
 <p>Contributions per month: 93 in the last 12 months. Current streak 2 days, 28 active days, busiest day 13.</p>
 <p><img src="cards/activity.svg" width="100%" alt="Monthly contribution chart"></p>
