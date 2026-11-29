@@ -4,6 +4,7 @@
     python scripts/render_cards.py            animated cards
     STATIC=1 python scripts/render_cards.py   final frame, no animation, plus
                                               cards/preview.html for screenshots
+    PREVIEW=1 python scripts/render_cards.py  animated cards and local HTML preview
     SAMPLE=1 python scripts/render_cards.py   fake data, for design preview only
 
 The cards are embedded with <img>, so they use only what works there: an inline
@@ -29,6 +30,8 @@ from urllib.parse import quote
 
 from fontTools.ttLib import TTFont
 
+import aurora
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = os.environ.get("STATIC") == "1"
 SAMPLE = os.environ.get("SAMPLE") == "1"
@@ -49,14 +52,18 @@ CFG = {
 }
 
 C = {
-    "bg": "#F4F7FC",       # card surface
-    "panel": "#FFFFFF",    # raised surface
-    "ink": "#0E1A2F",      # text
-    "muted": "#5B6781",    # secondary text
-    "line": "#DCE3F0",     # borders, gridlines
-    "empty": "#E6ECF7",    # empty contribution cell
-    "accent": "#2D5BFF",   # brand colour (bars, graph, rules)
+    "bg": "#080E1C",       # card surface
+    "panel": "#111C31",    # raised surface
+    "ink": "#EDF6FF",      # text
+    "muted": "#B6C8DF",    # secondary text
+    "line": "#32435C",     # borders, gridlines
+    "empty": "#1B2B42",    # empty contribution cell
+    "accent": "#38BDF8",   # brand colour (bars, graph, rules)
 }
+
+# The night sky is a fixed illustration. Data surfaces follow the reader's theme.
+LIGHT = {"bg": "#F4F8FD", "ink": "#14253A", "muted": "#425570",
+         "line": "#BFCDDF", "empty": "#DCE6F0", "accent": "#086284"}
 
 FONTS = {  # key: (family, weight, file)
     "d": ("Instrument Serif", 400, ROOT / "fonts" / "InstrumentSerif-Regular.ttf"),
@@ -227,7 +234,16 @@ class Card:
 
     def svg(self) -> str:
         faces = "".join(font_face(k, "".join(sorted(self.chars[k]))) for k in sorted(self.used))
-        css = BASE_CSS + ("" if STATIC else MOTION_CSS)
+        css = BASE_CSS
+        if not self.name.startswith("hero"):
+            colors = {C[key]: value for key, value in LIGHT.items()}
+            for t in (.32, .55, .78):
+                colors[mix(C["empty"], C["accent"], t)] = mix(LIGHT["empty"], LIGHT["accent"], t)
+            css += "@media(prefers-color-scheme:light){" + "".join(
+                f'[{attr}="{dark}"]{{{attr}:{light}}}'
+                for dark, light in colors.items() for attr in ("fill", "stroke")) + "}"
+        if not STATIC:
+            css += aurora.MOTION + MOTION_CSS
         label = html.escape(self.label)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
                 f'viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{label}">'
@@ -330,18 +346,12 @@ def portrait_uri() -> str | None:
 def hero(data: dict, t: float) -> Card:
     name, tagline, login = data.get("name") or CFG["name"], CFG["tagline"], data["login"]
     c = Card("hero", W, 280, f"{name}. {tagline}")
-    c.add(f'<defs><radialGradient id="gl" cx="84%" cy="50%" r="55%"><stop offset="0" stop-color="{C["accent"]}" '
-          f'stop-opacity=".22"/><stop offset="1" stop-color="{C["accent"]}" stop-opacity="0"/></radialGradient>'
-          f'<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" '
-          f'fill="{C["ink"]}" opacity=".08"/></pattern></defs>')
-    c.surface()
-    c.add(f'<rect x=".5" y=".5" width="{W - 1}" height="279" rx="16" fill="url(#dots)"/>')
-    c.add(f'<rect x=".5" y=".5" width="{W - 1}" height="279" rx="16" fill="url(#gl)"/>')
-
+    aurora.sky(c)
+    aurora.orbits(c)
     img = portrait_uri()
     avail = (670 if img else 860) - 56 - 24
     c.pulse(61, 66, 4.5, C["accent"], t + 0.2)
-    c.text(76, 71, f"@{login}", "s", 15, C["muted"], d=t + 0.1)
+    c.text(76, 71, f"NEURAL LAB   /   @{login}", "b", 18, C["muted"], d=t + 0.1)
 
     size = 100
     while size > 48 and text_width("d", name, size) > avail:
@@ -364,6 +374,31 @@ def hero(data: dict, t: float) -> Card:
               f'transform="rotate(-90 {cx} {cy})"{anim(t + 0.3, "ring", extra_style=f"--len:{circ:.1f};")}'
               f' stroke-dasharray="{circ:.1f}"/>')
     return c
+
+
+def mobile_hero(data: dict) -> Card:
+    name = data.get("name") or CFG["name"]
+    c = Card("hero-mobile", 400, 228, f"{name}. {CFG['tagline']}")
+    c.add('<defs><clipPath id="frame"><rect width="400" height="228" rx="14"/></clipPath></defs>'
+          '<g clip-path="url(#frame)"><g transform="translate(-310 0) scale(.85)">')
+    aurora.sky(c)
+    c.add('</g><g transform="translate(42 -4) scale(.40)">')
+    aurora.orbits(c)
+    c.add('</g>')
+    img = portrait_uri()
+    if img:
+        c.add('<defs><clipPath id="avatar"><circle cx="350" cy="52" r="31"/></clipPath></defs>'
+              f'<image href="{img}" x="319" y="21" width="62" height="62" '
+              'clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>')
+    c.text(22, 46, f"NEURAL LAB   /   @{data['login']}", "b", 15, C["ink"])
+    size = 67
+    while size > 24 and text_width("d", name, size) > 356:
+        size -= 1
+    c.text(22, 130, name, "d", size, C["ink"])
+    c.sweep(23, 146, 48, 3, C["accent"], .2, rx=1.5)
+    for i, line in enumerate(wrap("s", CFG["tagline"], 19, 350, 2)):
+        c.text(22, 181 + i * 25, line, "s", 19, C["ink"])
+    return c.add('</g>')
 
 
 def tile(i: int, label: str, value: str, caption: str, t: float) -> Card:
@@ -445,21 +480,18 @@ def icon_fork(x, y, color):
             f'<path d="M3 3.8V5.4Q3 6.8 4.5 6.8H7.5Q9 6.8 9 5.4V3.8M6 6.8V8.2"/></g>')
 
 
-def repo_card(r: dict, idx: int, t: float) -> Card:
-    login = CFG["login"]
-    c = Card(f"repo-{slug(r['name'])}", W, 176,
-             f"{r['name']}: {r.get('description') or 'no description'}")
+def repo_card(r: dict, idx: int, t: float, count: int) -> Card:
+    c = Card(f"repo-{slug(r['name'])}", 600, 106, r["name"])
     c.surface()
-    c.add(f'<rect x="0" y="28" width="4" height="118" rx="2" fill="{C["accent"]}"{anim(t, "v")}/>')
-    c.text(36, 42, f"{login} / repository", "s", 13, C["muted"], d=t + 0.1)
-    c.text(36, 84, r["name"], "d", 40, C["ink"], d=t + 0.2)
-    lines = wrap("s", r.get("description") or "No description yet.", 15, 780, 2)
-    for k, ln in enumerate(lines):
-        c.text(36, 112 + k * 21, ln, "s", 15, C["muted"], d=t + 0.35 + k * 0.1)
-    y = 154
+    aurora.constellation(c, 481, 33, idx, count)
+    size = 38
+    while size > 15 and text_width("d", r["name"], size) > 445:
+        size -= 1
+    c.text(24, 52, r["name"], "d", size, C["ink"])
+    y = 83
     d = t + 0.5
     lang = r.get("language")
-    x = 36
+    x = 24
     if lang:
         col = LANG_COLORS.get(lang, C["muted"])
         c.add(f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{col}"{anim(d)}/>')
@@ -537,19 +569,32 @@ def pick_repos(data: dict) -> list[dict]:
     return [by_name[n] for n in names[: CFG["max_repos"]]]
 
 
-def readme(data: dict, tiles: list[tuple[str, str]], repos: list[dict], alts: list[str]) -> str:
+def readme(data: dict, tiles: list[tuple[str, str]], repos: list[dict], alts: list[str], months: list[tuple[str, int]]) -> str:
     name = data.get("name") or CFG["name"]
     out = ["<!-- Generated by scripts/render_cards.py. Edits here are overwritten. -->",
-           f'<p align="center">\n  <img src="cards/hero.svg" width="100%" alt="{html.escape(name)}: {html.escape(CFG["tagline"])}">\n</p>',
+           f'<p align="center">\n  <picture><source media="(max-width: 540px)" srcset="cards/hero-mobile.svg"><img src="cards/hero.svg" width="100%" alt="{html.escape(name)}: {html.escape(CFG["tagline"])}"></picture>\n</p>',
+           '<h2>GitHub snapshot</h2>',
+           f'<p>Through {fmt_date(dt.date.fromisoformat(data["to"]))}</p>',
            '<p align="center">']
     for i, (url, alt) in enumerate(tiles, 1):
-        out.append(f'  <a href="{url}"><img src="cards/tile-{i}.svg" width="32.5%" alt="{html.escape(alt)}"></a>')
+        out.append(f'  <a href="{url}"><img src="cards/tile-{i}.svg" width="285" alt="{html.escape(alt)}"></a>')
     out.append("</p>")
-    out.append(f'<p align="center">\n  <img src="cards/activity.svg" width="100%" alt="{html.escape(alts[0])}">\n</p>')
+    if repos:
+        out.append("<h2>Project constellation</h2>")
     for r in repos:
-        out.append(f'<p align="center">\n  <a href="{r["url"]}"><img src="cards/repo-{slug(r["name"])}.svg" '
-                   f'width="100%" alt="{html.escape(r["name"])}"></a>\n</p>')
-    out.append(f'<p align="center">\n  <img src="cards/graph.svg" width="100%" alt="{html.escape(alts[1])}">\n</p>')
+        name = html.escape(r["name"])
+        url = html.escape(r["url"], quote=True)
+        meta = f"{r.get('language') or 'Language unspecified'}, stars {r['stars']}, forks {r['forks']}"
+        out.append(f'<p><a href="{url}"><img src="cards/repo-{slug(r["name"])}.svg" '
+                   f'width="600" alt="{name} ({meta})"></a></p>')
+        if r.get("description"):
+            out.append(f'<p>{html.escape(r["description"])}</p>')
+    out.append("<h2>Contribution activity</h2>")
+    out.append(f'<p>{html.escape(alts[0])}</p>')
+    out.append('<p><img src="cards/activity.svg" width="100%" alt="Monthly contribution chart"></p>')
+    out.append(f'<p><img src="cards/graph.svg" width="100%" alt="{html.escape(alts[1])}"></p>')
+    out.append("<details><summary>Monthly counts in plain text</summary><p>" +
+               " · ".join(f"{month} {value}" for month, value in months) + "</p></details>")
     return "\n".join(out) + "\n"
 
 
@@ -565,10 +610,7 @@ def main() -> None:
     top = sorted(langs, key=lambda k: -langs[k])
     base = f"https://github.com/{login}"
 
-    # Page timeline (seconds): hero, tiles, chart, repos, graph, one after the other.
-    t_hero, t_tiles, t_chart = 0.0, 1.4, 2.4
-    t_repos = t_chart + 2.6
-    t_graph = t_repos + 0.75 * len(repos) + 0.4
+    t_hero = t_tiles = t_chart = t_repos = t_graph = 0.0
 
     tile_specs = [
         ("Projects", str(len(data["repos"])), "public repositories", f"{base}?tab=repositories"),
@@ -576,13 +618,13 @@ def main() -> None:
         ("Languages", str(len(langs)), ", ".join(top[:3]) or "none yet",
          f"{base}?tab=repositories" + (f"&language={quote(top[0].lower())}" if top else "")),
     ]
-    cards = [hero(data, t_hero)]
+    cards = [hero(data, t_hero), mobile_hero(data)]
     for i, (lab, val, cap, _) in enumerate(tile_specs, 1):
         cards.append(tile(i, lab, val, cap, t_tiles + (i - 1) * 0.18))
     act = activity(st, t_chart)
     cards.append(act)
     for k, r in enumerate(repos):
-        cards.append(repo_card(r, k, t_repos + k * 0.75))
+        cards.append(repo_card(r, k, t_repos, len(repos)))
     gr = graph(days, st, t_graph)
     cards.append(gr)
 
@@ -596,14 +638,18 @@ def main() -> None:
         (OUT / f"{c.name}.svg").write_text(svg, encoding="utf-8")
         print(f"cards/{c.name}.svg  {len(svg) / 1024:.1f} KB")
 
-    md = readme(data, [(u, f"{l}: {v} {cp}") for (l, v, cp, u) in tile_specs], repos, [act.label, gr.label])
+    md = readme(data, [(u, f"{l}: {v} {cp}") for (l, v, cp, u) in tile_specs], repos, [act.label, gr.label], st["months"])
     (ROOT / "README.md").write_text(md, encoding="utf-8")
-    if STATIC:
-        page = md.replace('src="cards/', 'src="')
+    if STATIC or os.environ.get("PREVIEW") == "1":
+        page = md.replace('src="cards/', 'src="').replace('srcset="cards/', 'srcset="')
         (OUT / "preview.html").write_text(
-            '<!doctype html><meta charset="utf-8"><title>Profile preview</title>'
-            '<body style="margin:24px auto;max-width:900px;background:#0d1117;line-height:0">' + page, encoding="utf-8")
-        print("STATIC=1: final frame written; open cards/preview.html to screenshot. Don't commit preview.html.")
+            '<!doctype html><html lang="en"><meta charset="utf-8"><title>Neural Lab · Ankit Singh</title>'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<style>:root{color-scheme:light dark}body{max-width:900px;margin:24px auto;padding:0 16px;'
+            'font:16px/1.55 system-ui}img{max-width:100%;height:auto;vertical-align:middle}'
+            'h2{margin:30px 0 12px;border-bottom:1px solid #7184a466}'
+            'p{margin:10px 0 18px}</style><body>' + page + '</body></html>', encoding="utf-8")
+        print("Local preview written to cards/preview.html.")
 
 
 if __name__ == "__main__":
