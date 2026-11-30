@@ -1,16 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="151" viewBox="0 0 900 151" role="img" aria-labelledby="title desc">
-  <title id="title">Public contribution mix</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="282" viewBox="0 0 900 282" role="img" aria-labelledby="title desc">
+  <title id="title">Public contribution mix dial</title>
   <desc id="desc">94% commits · 6% pull requests · 0% issues · 0% code reviews</desc>
-  <rect x=".5" y=".5" width="899" height="150" fill="#20221F" stroke="#6D7166"/>
-  <rect x="32" y="108" width="836" height="21" fill="#363936"/>
-  <text x="32" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Commits</text>
-  <text x="32" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#9AAFFF">94%</text>
-  <rect x="32.000" y="108" width="785.840" height="21" fill="#9AAFFF"/>
-  <text x="245" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Pull requests</text>
-  <text x="245" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#E16640">6%</text>
-  <rect x="817.840" y="108" width="50.160" height="21" fill="#E16640"/>
-  <text x="458" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Issues</text>
-  <text x="458" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#F3F0E8">0%</text>
-  <text x="671" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Code reviews</text>
-  <text x="671" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#F3F0E8">0%</text>
+  <rect x=".5" y=".5" width="899" height="281" fill="#20221F" stroke="#6D7166"/>
+  <defs><pattern id="dial-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke="#F3F0E8" stroke-opacity=".14"/></pattern></defs>
+  <path d="M1 1H426L395 281H1Z" fill="#2848CD"/>
+  <path d="M1 1H426L395 281H1Z" fill="url(#dial-grid)"/>
+  <circle cx="214" cy="141" r="84" fill="#223DAA" stroke="#192D81" stroke-width="17"/>
+  <path d="M214.000 37.000L214.000 24.000 M227.575 37.890L228.358 31.941 M240.917 40.544L242.470 34.748 M253.799 44.917L256.095 39.373 M266.000 50.933L269.000 45.737 M277.311 58.491L280.964 53.731 M287.539 67.461L296.731 58.269 M296.509 77.689L301.269 74.036 M304.067 89.000L309.263 86.000 M310.083 101.201L315.627 98.905 M314.456 114.083L320.252 112.530 M317.110 127.425L323.059 126.642 M318.000 141.000L331.000 141.000 M317.110 154.575L323.059 155.358 M314.456 167.917L320.252 169.470 M310.083 180.799L315.627 183.095 M304.067 193.000L309.263 196.000 M296.509 204.311L301.269 207.964 M287.539 214.539L296.731 223.731 M277.311 223.509L280.964 228.269 M266.000 231.067L269.000 236.263 M253.799 237.083L256.095 242.627 M240.917 241.456L242.470 247.252 M227.575 244.110L228.358 250.059 M214.000 245.000L214.000 258.000 M200.425 244.110L199.642 250.059 M187.083 241.456L185.530 247.252 M174.201 237.083L171.905 242.627 M162.000 231.067L159.000 236.263 M150.689 223.509L147.036 228.269 M140.461 214.539L131.269 223.731 M131.491 204.311L126.731 207.964 M123.933 193.000L118.737 196.000 M117.917 180.799L112.373 183.095 M113.544 167.917L107.748 169.470 M110.890 154.575L104.941 155.358 M110.000 141.000L97.000 141.000 M110.890 127.425L104.941 126.642 M113.544 114.083L107.748 112.530 M117.917 101.201L112.373 98.905 M123.933 89.000L118.737 86.000 M131.491 77.689L126.731 74.036 M140.461 67.461L131.269 58.269 M150.689 58.491L147.036 53.731 M162.000 50.933L159.000 45.737 M174.201 44.917L171.905 39.373 M187.083 40.544L185.530 34.748 M200.425 37.890L199.642 31.941" fill="none" stroke="#F3F0E8" stroke-opacity=".63" stroke-width="1.35"/>
+  <path d="M455 83H869M455 140H869M455 197H869" stroke="#F3F0E8" stroke-opacity=".23"/>
+  <path d="M214.000 57.000A84 84 0 1 1 183.078 62.899" fill="none" stroke="#9AAFFF" stroke-width="17"/>
+  <rect x="456" y="43" width="10" height="10" fill="#9AAFFF"/>
+  <text x="484" y="59" font-family="Arial,sans-serif" font-size="31" fill="#F3F0E8">Commits</text>
+  <text x="867" y="59" text-anchor="end" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#9AAFFF">94%</text>
+  <path d="M183.078 62.899A84 84 0 0 1 214.000 57.000" fill="none" stroke="#E16640" stroke-width="17"/>
+  <rect x="456" y="100" width="10" height="10" fill="#E16640"/>
+  <text x="484" y="116" font-family="Arial,sans-serif" font-size="31" fill="#F3F0E8">Pull requests</text>
+  <text x="867" y="116" text-anchor="end" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#E16640">6%</text>
+  <rect x="456" y="157" width="10" height="10" fill="#686B63"/>
+  <text x="484" y="173" font-family="Arial,sans-serif" font-size="31" fill="#F3F0E8">Issues</text>
+  <text x="867" y="173" text-anchor="end" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#F3F0E8">0%</text>
+  <rect x="456" y="214" width="10" height="10" fill="#686B63"/>
+  <text x="484" y="230" font-family="Arial,sans-serif" font-size="31" fill="#F3F0E8">Code reviews</text>
+  <text x="867" y="230" text-anchor="end" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#F3F0E8">0%</text>
+  <text x="214" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="60" font-weight="700" fill="#F3F0E8">94%</text>
+  <text x="214" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#F3F0E8">Commits</text>
 </svg>

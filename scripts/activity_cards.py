@@ -1,6 +1,7 @@
 """Render the Development log's public activity figures and calendar."""
 from datetime import date, timedelta
 from html import escape
+from math import cos, sin, tau
 import re
 
 from activity_data import TYPES
@@ -72,18 +73,53 @@ def mix_text(shares: dict) -> str:
 
 
 def activity_mix(shares: dict) -> str:
-    body = ['  <rect x="32" y="108" width="836" height="21" fill="#363936"/>']
-    cursor = 32
+    cx, cy, radius = 214, 141, 84
+
+    def point(distance: float, turn: float) -> str:
+        angle = turn * tau
+        return f"{cx + distance * sin(angle):.3f} {cy - distance * cos(angle):.3f}"
+
+    ticks = " ".join(
+        f"M{point(104, index / 48)}L{point(117 if index % 6 == 0 else 110, index / 48)}"
+        for index in range(48)
+    )
+    body = [
+        '  <defs><pattern id="dial-grid" width="16" height="16" patternUnits="userSpaceOnUse">'
+        f'<path d="M0 16V0H16" fill="none" stroke="{PAPER}" stroke-opacity=".14"/>'
+        '</pattern></defs>',
+        '  <path d="M1 1H426L395 281H1Z" fill="#2848CD"/>',
+        '  <path d="M1 1H426L395 281H1Z" fill="url(#dial-grid)"/>',
+        f'  <circle cx="{cx}" cy="{cy}" r="{radius}" fill="#223DAA" stroke="#192D81" stroke-width="17"/>',
+        f'  <path d="{ticks}" fill="none" stroke="{PAPER}" stroke-opacity=".63" stroke-width="1.35"/>',
+        f'  <path d="M455 83H869M455 140H869M455 197H869" stroke="{PAPER}" stroke-opacity=".23"/>',
+    ]
+
+    used = 0
     for index, ((key, label), color) in enumerate(zip(TYPES.items(), MIX_COLORS)):
-        x = 32 + index * 213
-        count = shares[key]
-        body.append(f'  <text x="{x}" y="39" font-family="Arial,sans-serif" font-size="29" fill="{PAPER}">{label}</text>')
-        body.append(f'  <text x="{x}" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="{color if count else PAPER}">{count}%</text>')
-        if count:
-            width = 836 * count / 100
-            body.append(f'  <rect x="{cursor:.3f}" y="108" width="{width:.3f}" height="21" fill="{color}"/>')
-            cursor += width
-    return figure("Public contribution mix", mix_text(shares), 151, body)
+        share = shares[key]
+        if share == 100:
+            body.append(f'  <circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="17"/>')
+        elif share:
+            body.append(
+                f'  <path d="M{point(radius, used / 100)}A{radius} {radius} 0 {int(share > 50)} 1 '
+                f'{point(radius, (used + share) / 100)}" fill="none" stroke="{color}" stroke-width="17"/>'
+            )
+        used += share
+
+        y = 53 + index * 57
+        swatch = color if share else "#686B63"
+        body.append(f'  <rect x="456" y="{y - 10}" width="10" height="10" fill="{swatch}"/>')
+        body.append(f'  <text x="484" y="{y + 6}" font-family="Arial,sans-serif" font-size="31" fill="{PAPER}">{label}</text>')
+        body.append(f'  <text x="867" y="{y + 6}" text-anchor="end" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="{color if share else PAPER}">{share}%</text>')
+
+    leader = max(TYPES, key=shares.__getitem__)
+    headline = f"{shares[leader]}%" if used else "0%"
+    caption = TYPES[leader] if used else "No activity"
+    body.extend([
+        f'  <text x="{cx}" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="60" font-weight="700" fill="{PAPER}">{headline}</text>',
+        f'  <text x="{cx}" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="{PAPER}">{caption}</text>',
+    ])
+    return figure("Public contribution mix dial", mix_text(shares), 282, body)
 
 
 def activity_notes(activity: dict) -> str:
@@ -94,7 +130,7 @@ def activity_notes(activity: dict) -> str:
         "",
         mix_text(shares),
         "",
-        "![Percentage split between commits, pull requests, issues and code reviews.](cards/activity-mix.svg)",
+        "![Contribution dial showing the share of commits, pull requests, issues and code reviews.](cards/activity-mix.svg)",
         "",
         f"**Public repository activity** · {format_date(end.replace(day=1))} – {format_date(end)}",
         "",

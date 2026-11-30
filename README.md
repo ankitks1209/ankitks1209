@@ -93,7 +93,7 @@ A voice-based prototype that helps repair technicians turn spoken updates into s
 
 94% commits · 6% pull requests · 0% issues · 0% code reviews
 
-![Percentage split between commits, pull requests, issues and code reviews.](cards/activity-mix.svg)
+![Contribution dial showing the share of commits, pull requests, issues and code reviews.](cards/activity-mix.svg)
 
 **Public repository activity** · Nov 1, 2026 – Nov 30, 2026
 
