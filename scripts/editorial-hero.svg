@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="304" viewBox="0 0 780 304" role="img" aria-labelledby="title desc">
+  <title id="title">Still building.</title>
+  <desc id="desc">An editorial masthead with a hand-drawn blue orbital diagram on warm paper.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 16V0H16" fill="none" stroke="#D9D5CA" stroke-width="0.85"/>
+    </pattern>
+  </defs>
+  <style>
+    /* FONT */
+    .display{font-family:"Instrument Serif",Georgia,serif}
+    .label{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+    /* MOTION */
+  </style>
+  <rect x=".5" y=".5" width="779" height="303" fill="#F3F0E8" stroke="#D9D5CA"/>
+  <g fill="#20221F">
+    <text class="label" x="32" y="33" font-size="16" letter-spacing=".55">AS / STILL BUILDING</text>
+    <text class="label" x="748" y="33" text-anchor="end" font-size="16" letter-spacing=".55">PERSONAL INDEX</text>
+    <path d="M32 48H748" stroke="#20221F" stroke-width="1.25"/>
+    <text class="display" x="30" y="155" font-size="93">Still building.</text>
+    <text x="34" y="196" font-family="Arial,sans-serif" font-size="30">
+      <tspan x="34">Software, experiments and</tspan>
+      <tspan x="34" dy="35">the lessons learned along the way.</tspan>
+    </text>
+  </g>
+  <rect x="486" y="72" width="247" height="188" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M518 159H702M610 77V240" stroke="#716E64" stroke-width=".8" stroke-dasharray="3 5"/>
+    <circle cx="610" cy="159" r="76" stroke="#716E64" stroke-width=".85" stroke-dasharray="1 5"/>
+    <g class="orbit" stroke="#2848CD" stroke-width="1.3" transform="translate(610 159)">
+      <g class="orbit-turn">
+        <path d="M-70 2C-70-14-40-28 0-27C39-27 71-16 70 0C69 15 39 28 0 28C-40 28-69 17-70 2Z"/>
+        <path d="M-70 2C-70-14-40-28 0-27C39-27 71-16 70 0C69 15 39 28 0 28C-40 28-69 17-70 2Z" transform="rotate(31)"/>
+        <path d="M-70-1C-69-16-39-27 0-28C39-28 70-15 69 1C68 16 40 28 0 27C-39 27-70 16-70-1Z" transform="rotate(62)"/>
+        <path d="M-70 2C-70-14-40-28 0-27C39-27 71-16 70 0C69 15 39 28 0 28C-40 28-69 17-70 2Z" transform="rotate(93)"/>
+        <path d="M-70-1C-69-16-39-27 0-28C39-28 70-15 69 1C68 16 40 28 0 27C-39 27-70 16-70-1Z" transform="rotate(126)"/>
+        <path d="M-70 2C-70-14-40-28 0-27C39-27 71-16 70 0C69 15 39 28 0 28C-40 28-69 17-70 2Z" transform="rotate(157)"/>
+        <circle cx="70" cy="0" r="4" fill="#E16640" stroke="#F3F0E8"/>
+      </g>
+    </g>
+    <path class="trace" d="M662 126L694 99H721" pathLength="1" stroke="#20221F" stroke-width="1.15"/>
+    <path d="M494 242h23m-11-5v10m209-19h10m-5-5v10" stroke="#716E64" stroke-width=".8"/>
+  </g>
+  <circle cx="610" cy="159" r="4.1" fill="#E16640" stroke="#F3F0E8"/>
+  <text class="label" x="722" y="92" text-anchor="end" fill="#20221F" font-size="13">idea</text>
+  <text class="label" x="727" y="252" text-anchor="end" fill="#2848CD" font-size="14">FIG. 01 / ORBIT STUDY</text>
+  <path d="M0 279H780V304H0Z" fill="#2848CD"/>
+  <path d="M32 291h40m-20-6v12" fill="none" stroke="#F3F0E8" stroke-width="1.25"/>
+  <circle cx="748" cy="291" r="3" fill="#E16640"/>
+</svg>

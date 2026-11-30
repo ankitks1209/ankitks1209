@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="169" viewBox="0 0 500 169" role="img" aria-labelledby="title desc">
+  <title id="title">Revenue Recovery policy routes</title>
+  <desc id="desc">Classify the payment failure. Policy routes eligible cases toward operator approval for recovery and routes other cases to stop or escalate.</desc>
+  <rect x=".5" y=".5" width="499" height="168" fill="#F3F0E8" stroke="#D9D5CA"/>
+  <g fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 107H122V84H157m-7-5 7 5-7 5" stroke="#20221F"/>
+    <path d="M203 49V41H283m-7-5 7 5-7 5" stroke="#2848CD"/>
+    <path d="M203 119V130H283m-7-5 7 5-7 5" stroke="#9E3D25"/>
+    <path d="M156 84 203 49 250 84 203 119Z" fill="#F3F0E8" stroke="#2848CD"/>
+    <path d="M292 17H478V66H292Z" stroke="#2848CD"/>
+    <path d="M292 106H478V154H292Z" stroke="#9E3D25"/>
+    <path d="M304 24v35" stroke="#2848CD" stroke-width="2"/>
+    <path d="M304 113v34" stroke="#E16640" stroke-width="2"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="20" fill="#20221F">
+    <text x="22" y="78">Failed</text><text x="22" y="100">payment</text>
+    <text x="203" y="91" fill="#2848CD" text-anchor="middle">Policy</text>
+    <text x="315" y="37">Operator approval</text><text x="315" y="59">for recovery</text>
+    <text x="315" y="137">Stop or escalate</text>
+  </g>
+</svg>

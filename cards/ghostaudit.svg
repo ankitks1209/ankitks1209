@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="151" viewBox="0 0 500 151" role="img" aria-labelledby="title desc">
+  <title id="title">GhostAudit evidence timeline</title>
+  <desc id="desc">Observations on or before the audit cutoff can inform the verdict. Later observations are excluded.</desc>
+  <rect x=".5" y=".5" width="499" height="150" fill="#F3F0E8" stroke="#D9D5CA"/>
+  <g font-family="Arial,sans-serif" fill="#20221F" font-size="20">
+    <text x="20" y="34">Evidence timeline</text>
+    <text x="273" y="34">Cutoff</text>
+    <text x="338" y="122">Later evidence</text>
+    <text x="115" y="124" fill="#2848CD">To verdict</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 72H300" stroke="#2848CD" stroke-width="2"/>
+    <path d="M300 72H472m-8-6 8 6-8 6" stroke="#716E64" stroke-width="1.45" stroke-dasharray="4 5"/>
+    <path d="M300 43V102" stroke="#9E3D25" stroke-width="2.25"/>
+    <path d="M160 74v30m-5-6 5 6 5-6" stroke="#2848CD" stroke-width="1.5"/>
+    <path d="M341 100H473" stroke="#D9D5CA"/>
+  </g>
+  <circle cx="300" cy="48" r="3.5" fill="#E16640" stroke="#9E3D25"/>
+  <g fill="#2848CD">
+    <circle cx="58" cy="72" r="4"/><circle cx="114" cy="72" r="4"/>
+    <circle cx="160" cy="72" r="4"/><circle cx="237" cy="72" r="4"/>
+    <circle cx="271" cy="72" r="4"/>
+  </g>
+  <g fill="#F3F0E8" stroke="#716E64" stroke-width="1.4">
+    <circle cx="349" cy="72" r="4"/><circle cx="389" cy="72" r="4"/><circle cx="437" cy="72" r="4"/>
+  </g>
+</svg>

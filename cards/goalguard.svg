@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="158" viewBox="0 0 500 158" role="img" aria-labelledby="title desc">
+  <title id="title">GoalGuard approval gates</title>
+  <desc id="desc">A purchase proposal must pass a budget check and receive owner approval before sandbox checkout.</desc>
+  <rect x=".5" y=".5" width="499" height="157" fill="#F3F0E8" stroke="#D9D5CA"/>
+  <path d="M71 70H462m-7-6 7 6-7 6" fill="none" stroke="#2848CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 47h64l11 11v35H24Z" fill="#F3F0E8" stroke="#20221F" stroke-width="1.5"/>
+  <path d="M88 47v11h11M35 64h39m-39 9h52m-52 9h32" fill="none" stroke="#716E64" stroke-width="1.15"/>
+  <path d="M138 46H213V94H138Z" fill="#F3F0E8" stroke="#2848CD" stroke-width="1.7"/>
+  <path d="M148 60h54m-54 10h43m-43 10h32" fill="none" stroke="#2848CD" stroke-width="2"/>
+  <path d="M253 46H328V94H253Z" fill="#F3F0E8" stroke="#2848CD" stroke-width="1.7"/>
+  <circle cx="291" cy="70" r="15" fill="none" stroke="#E16640" stroke-width="1.8"/>
+  <path d="m284 70 5 5 9-11" fill="none" stroke="#20221F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M372 48H454V92H372Z" fill="#2848CD"/>
+  <path d="M387 65H439M387 76H413" fill="none" stroke="#F3F0E8" stroke-width="1.8"/>
+  <g font-family="Arial,sans-serif" font-size="20" fill="#20221F" text-anchor="middle">
+    <text x="60" y="121">Proposal</text>
+    <text x="175" y="121">Budget</text><text x="175" y="144">check</text>
+    <text x="291" y="121">Owner</text><text x="291" y="144">approval</text>
+    <text x="413" y="121">Sandbox</text><text x="413" y="144">checkout</text>
+  </g>
+</svg>
