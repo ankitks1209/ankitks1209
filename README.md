@@ -93,11 +93,13 @@ A voice-based prototype that helps repair technicians turn spoken updates into s
 
 94% commits · 6% pull requests · 0% issues · 0% code reviews
 
-![Contribution dial showing the share of commits, pull requests, issues and code reviews.](cards/activity-mix.svg)
+![Git-style branches sized by the share of commits, pull requests, issues and code reviews.](cards/activity-mix.svg)
 
 **Public repository activity** · Nov 1, 2026 – Nov 30, 2026
 
 32 commits across 5 repos · 5 pull requests opened across 3 repos · 2 repos created
+
+![Monthly repository ledger showing commits, pull requests and creation dates.](cards/repository-activity.svg)
 
 <details>
 <summary>Repository breakdown</summary>

@@ -23,7 +23,7 @@ import tempfile
 
 from fontTools import subset
 
-from activity_cards import activity_mix, activity_notes, calendar, format_date
+from activity_cards import activity_mix, activity_notes, calendar, format_date, repository_ledger
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,29 +118,32 @@ def sample_days() -> list[tuple[date, int]]:
     return [(start + timedelta(days=offset), rng.choice((0, 0, 0, 1, 2, 5))) for offset in range(365)]
 
 
-def artwork_preview(hero: str, activity: str, mix: str | None, sample: bool) -> None:
+def artwork_preview(cards: dict[str, str], sample: bool) -> None:
     label = "Artwork preview with fixture activity" if sample else "Still Building artwork preview"
     illustrations = ("orchestrate.svg", "ghostaudit.svg", "goalguard.svg", "revenue-recovery.svg")
     images = "\n".join(
         f'<figure><img src="{name}" alt="{html.escape(name.removesuffix(".svg"))}"></figure>'
         for name in illustrations
     )
-    # Isolate inline SVGs so the hero and activity can reuse IDs safely.
-    hero_uri = base64.b64encode(hero.encode()).decode("ascii")
-    chart_uri = base64.b64encode(activity.encode()).decode("ascii")
-    mix_figure = ""
-    if mix:
-        mix_uri = base64.b64encode(mix.encode()).decode("ascii")
-        mix_figure = f'<figure><img src="data:image/svg+xml;base64,{mix_uri}" alt="Public contribution mix"></figure>'
+    def embedded(name: str, alt: str) -> str:
+        encoded = base64.b64encode(cards[name].encode()).decode("ascii")
+        return f'<figure><img src="data:image/svg+xml;base64,{encoded}" alt="{alt}"></figure>'
+
+    activity_images = "".join(
+        embedded(name, alt) for name, alt in (
+            ("activity.svg", "Contribution calendar"),
+            ("activity-mix.svg", "Public contribution mix"),
+            ("repository-activity.svg", "Monthly repository activity"),
+        ) if name in cards
+    )
     (OUT / "preview.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         f'<title>{label}</title>'
         '<style>body{margin:24px auto;padding:0 16px;max-width:900px;font:16px system-ui}'
         'figure{margin:24px 0}img{display:block;max-width:100%;height:auto}</style>'
         f'<h1>{label}</h1>'
-        f'<figure><img src="data:image/svg+xml;base64,{hero_uri}" alt="Still Building masthead"></figure>'
-        f'{images}'
-        f'<figure><img src="data:image/svg+xml;base64,{chart_uri}" alt="Contribution calendar"></figure>{mix_figure}</html>',
+        + embedded("hero.svg", "Still Building masthead")
+        + f'{images}{activity_images}</html>',
         encoding="utf-8",
     )
 
@@ -162,6 +165,7 @@ def main() -> None:
     cards["activity.svg"] = calendar(days)
     if public_activity:
         cards["activity-mix.svg"] = activity_mix(public_activity["mix"])
+        cards["repository-activity.svg"] = repository_ledger(public_activity)
     OUT.mkdir(exist_ok=True)
     if not sample:
         markdown = readme(login, days, public_activity)
@@ -170,7 +174,7 @@ def main() -> None:
             print(f"cards/{name}: {len(svg.encode()):,} bytes")
         (ROOT / "README.md").write_text(markdown, encoding="utf-8")
     if static or sample:
-        artwork_preview(cards["hero.svg"], cards["activity.svg"], cards.get("activity-mix.svg"), sample)
+        artwork_preview(cards, sample)
 
 
 if __name__ == "__main__":
