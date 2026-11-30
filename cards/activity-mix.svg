@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="284" viewBox="0 0 900 284" role="img" aria-labelledby="title desc">
   <title id="title">Public contribution branches</title>
-  <desc id="desc">94% commits · 6% pull requests · 0% issues · 0% code reviews</desc>
+  <desc id="desc">93% commits · 7% pull requests · 0% issues · 0% code reviews</desc>
   <rect x=".5" y=".5" width="899" height="283" fill="#F3F0E8" stroke="#B6B3A9"/>
   <defs><pattern id="route-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#B9B5AB"/></pattern></defs>
   <path d="M1 1H212L182 283H1Z" fill="#2848CD"/>
@@ -12,12 +12,12 @@
   <text x="35" y="220" font-family="Georgia,serif" font-size="36" fill="#F3F0E8">Activity</text>
   <text x="35" y="253" font-family="Georgia,serif" font-size="36" fill="#F3F0E8">mix</text>
   <path d="M631 76H869M631 140H869M631 204H869" stroke="#C4C0B4"/>
-  <path d="M193 111.00 C338 111.00 415 19.68 607 19.68H615V72.32H607C415 72.32 338 163.64 193 163.64Z" fill="#2848CD"/>
+  <path d="M193 111.00 C338 111.00 415 19.96 607 19.96H615V72.04H607C415 72.04 338 163.08 193 163.08Z" fill="#2848CD"/>
   <text x="635" y="55" font-family="Arial,sans-serif" font-size="25" fill="#20221F">Commits</text>
-  <text x="871" y="57" text-anchor="end" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#2848CD">94%</text>
-  <path d="M193 163.64 C338 163.64 415 108.32 607 108.32H615V111.68H607C415 111.68 338 167.00 193 167.00Z" fill="#9E3D25"/>
+  <text x="871" y="57" text-anchor="end" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#2848CD">93%</text>
+  <path d="M193 163.08 C338 163.08 415 108.04 607 108.04H615V111.96H607C415 111.96 338 167.00 193 167.00Z" fill="#9E3D25"/>
   <text x="635" y="119" font-family="Arial,sans-serif" font-size="25" fill="#20221F">Pull requests</text>
-  <text x="871" y="121" text-anchor="end" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#9E3D25">6%</text>
+  <text x="871" y="121" text-anchor="end" font-family="Arial,sans-serif" font-size="33" font-weight="700" fill="#9E3D25">7%</text>
   <path d="M558 174H607" stroke="#827F74" stroke-dasharray="2 5"/>
   <circle cx="615" cy="174" r="4" fill="#F3F0E8" stroke="#827F74"/>
   <text x="635" y="183" font-family="Arial,sans-serif" font-size="25" fill="#20221F">Issues</text>

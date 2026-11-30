@@ -2,12 +2,8 @@
  "login": "ankitks1209",
  "name": "Ankit Singh",
  "to": "2026-11-30",
- "total": 117,
+ "total": 123,
  "days": [
-  {
-   "date": "2025-11-30",
-   "count": 0
-  },
   {
    "date": "2025-12-01",
    "count": 0
@@ -1466,7 +1462,7 @@
   },
   {
    "date": "2026-11-30",
-   "count": 2
+   "count": 8
   }
  ],
  "pinned": [
@@ -1478,6 +1474,22 @@
   "hackerrank-orchestrate-october26"
  ],
  "repos": [
+  {
+   "name": "GoalGuard-ai",
+   "description": "GoalGuard checks purchase proposals against an owner-confirmed financial plan, protecting bills, a cash buffer and a savings contribution. Approved purchases can continue through PayPal sandbox checkout with exact-cart consent and an audit trail.",
+   "url": "https://github.com/ankitks1209/GoalGuard-ai",
+   "stars": 0,
+   "forks": 0,
+   "language": "Python"
+  },
+  {
+   "name": "Side-quest",
+   "description": "Most apps compete to keep you looking at them. SideQuest uses AI to make itself unnecessary.",
+   "url": "https://github.com/ankitks1209/Side-quest",
+   "stars": 0,
+   "forks": 0,
+   "language": "TypeScript"
+  },
   {
    "name": "Expense-tracker",
    "description": "ExpenseBot(Enma) \u2014 AI-powered Expense Tracker, Type expenses in plain English. AI extracts the details. Dashboard shows you the trends.",
@@ -1503,28 +1515,12 @@
    "language": "Python"
   },
   {
-   "name": "GoalGuard-ai",
-   "description": "GoalGuard checks purchase proposals against an owner-confirmed financial plan, protecting bills, a cash buffer and a savings contribution. Approved purchases can continue through PayPal sandbox checkout with exact-cart consent and an audit trail.",
-   "url": "https://github.com/ankitks1209/GoalGuard-ai",
-   "stars": 0,
-   "forks": 0,
-   "language": "Python"
-  },
-  {
    "name": "bolparchi-ai",
    "description": "Bolo. Dekho. Confirm karo. A voice-assisted prototype that turns a Hinglish visit update into a reviewed service record. Prototype with fictional data \u2014 not a production service.",
    "url": "https://github.com/ankitks1209/bolparchi-ai",
    "stars": 0,
    "forks": 0,
    "language": "Python"
-  },
-  {
-   "name": "Side-quest",
-   "description": "Most apps compete to keep you looking at them. SideQuest uses AI to make itself unnecessary.",
-   "url": "https://github.com/ankitks1209/Side-quest",
-   "stars": 0,
-   "forks": 0,
-   "language": "TypeScript"
   },
   {
    "name": "Content-Chat-Bot",
@@ -1536,11 +1532,11 @@
   }
  ],
  "activity": {
-  "from": "2025-11-30",
+  "from": "2025-12-01",
   "to": "2026-11-30",
   "mix": {
-   "commits": 94,
-   "pullRequests": 6,
+   "commits": 93,
+   "pullRequests": 7,
    "issues": 0,
    "reviews": 0
   },
@@ -1554,7 +1550,7 @@
     }
    },
    "ankitks1209/ankitks1209": {
-    "commits": 4,
+    "commits": 7,
     "created": "2026-11-11"
    },
    "ankitks1209/bolparchi-ai": {
@@ -1575,6 +1571,13 @@
     "pullRequests": 1,
     "pullRequestStates": {
      "open": 1
+    }
+   },
+   "ankitks1209/Side-quest": {
+    "commits": 2,
+    "pullRequests": 1,
+    "pullRequestStates": {
+     "merged": 1
     }
    }
   }
