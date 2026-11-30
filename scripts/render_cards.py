@@ -12,7 +12,6 @@ the masthead, and the award and project illustrations directly in cards/.
 from __future__ import annotations
 
 import base64
-from collections import defaultdict
 from datetime import date, timedelta
 import html
 import json
@@ -24,14 +23,12 @@ import tempfile
 
 from fontTools import subset
 
+from activity_cards import activity_mix, activity_notes, calendar, format_date
+
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "cards"
 DATA_FILE = Path(os.environ.get("DATA_FILE", ROOT / "data" / "contributions.json"))
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-GRAPHITE = "#20221F"
-PAPER = "#F3F0E8"
-RULE = "#6D7166"
 MOTION = """
     @media (prefers-reduced-motion: no-preference) {
       .orbit-turn{animation:orbit 4.5s linear}
@@ -71,7 +68,7 @@ def hero_cards(static: bool) -> dict[str, str]:
     return {"hero.svg": still if static else animated, "hero-static.svg": still}
 
 
-def load_snapshot() -> tuple[str, list[tuple[date, int]]]:
+def load_snapshot() -> tuple[str, list[tuple[date, int]], dict | None]:
     snapshot = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     login = snapshot["login"]
     if not isinstance(login, str) or not re.fullmatch(r"[A-Za-z0-9-]+", login):
@@ -85,69 +82,10 @@ def load_snapshot() -> tuple[str, list[tuple[date, int]]]:
         if current in days or type(count) is not int or count < 0:
             raise ValueError(f"invalid contribution count or duplicate date for {current}")
         days[current] = count
-    return login, sorted(days.items())
+    return login, sorted(days.items()), snapshot.get("activity")
 
 
-def format_date(day: date) -> str:
-    return f"{MONTHS[day.month - 1]} {day.day}, {day.year}"
-
-
-def render_activity(days: list[tuple[date, int]]) -> tuple[str, str]:
-    if not days:
-        return (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="76" viewBox="0 0 900 76" role="img" aria-labelledby="title">\n'
-            f'  <title id="title">No contribution snapshot available</title>\n'
-            f'  <rect width="900" height="76" fill="{GRAPHITE}"/>\n'
-            f'  <text x="18" y="48" fill="{PAPER}" font-family="Arial,sans-serif" font-size="32">No contribution snapshot available</text>\n'
-            f'</svg>\n',
-            "",
-        )
-
-    monthly: dict[tuple[int, int], int] = defaultdict(int)
-    for day, count in days:
-        monthly[day.year, day.month] += count
-    months = list(monthly.items())
-    series = ", ".join(f"{MONTHS[month - 1]} {year}: {count}" for (year, month), count in months)
-    maximum = max(1, max(monthly.values()))
-    step = 828 / len(months)
-    bar_width = min(34, step * .60)
-    body = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="184" viewBox="0 0 900 184" role="img" aria-labelledby="title desc">',
-        '  <title id="title">Monthly GitHub contributions</title>',
-        f'  <desc id="desc">{series}</desc>',
-        f'  <rect x=".5" y=".5" width="899" height="183" fill="{GRAPHITE}" stroke="{RULE}"/>',
-        f'  <path d="M30 48H870M30 86H870" fill="none" stroke="{RULE}" stroke-dasharray="2 3"/>',
-        f'  <path d="M30 124H870" fill="none" stroke="{PAPER}" stroke-width=".9"/>',
-    ]
-    for index, ((year, month), count) in enumerate(months):
-        center = 36 + step * (index + .5)
-        month_name = MONTHS[month - 1]
-        if count:
-            height = max(2, (count / maximum) * 76)
-            top = 124 - height
-            body.append(
-                f'  <rect x="{center - bar_width / 2:.2f}" y="{top:.2f}" '
-                f'width="{bar_width:.2f}" height="{height:.2f}" fill="#9AAFFF">'
-                f'<title>{month_name} {year}: {count}</title></rect>'
-            )
-            if len(months) <= 13:
-                body.append(
-                    f'  <text x="{center:.2f}" y="{top - 9:.2f}" text-anchor="middle" '
-                    f'font-family="Arial,sans-serif" font-size="25" fill="{PAPER}">{count:,}</text>'
-                )
-        else:
-            body.append(f'  <path d="M{center - 2:.2f} 115h4" stroke="{PAPER}" stroke-width="1.15"/>')
-        if index in (0, len(months) - 1) or (index % 3 == 0 and index < len(months) - 2):
-            label = f"{month_name} {str(year)[-2:]}" if len(months) <= 6 else month_name
-            body.append(
-                f'  <text x="{center:.2f}" y="163" text-anchor="middle" font-family="Arial,sans-serif" '
-                f'font-size="32" fill="{PAPER}">{label}</text>'
-            )
-    body.append("</svg>")
-    return "\n".join(body) + "\n", series
-
-
-def readme(login: str, days: list[tuple[date, int]], monthly_counts: str) -> str:
+def readme(login: str, days: list[tuple[date, int]], public_activity: dict | None) -> str:
     source = (ROOT / "scripts" / "profile.md").read_text(encoding="utf-8")
     marker = "<!-- ACTIVITY -->"
     if source.count(marker) != 1:
@@ -161,11 +99,13 @@ def readme(login: str, days: list[tuple[date, int]], monthly_counts: str) -> str
         window = f"{format_date(days[0][0])} – {format_date(days[-1][0])}"
         activity = (
             f"**{total:,} {contribution_word} across {active:,} active {day_word}** · {window}\n\n"
-            f"![Monthly GitHub contribution counts. {monthly_counts}.](cards/activity.svg)\n\n"
-            f"{link}"
+            "![GitHub contribution calendar. Each square represents one day, with brighter squares for higher activity.](cards/activity.svg)"
         )
     else:
-        activity = f"No contribution snapshot is available. {link}"
+        activity = "No contribution snapshot is available."
+    if public_activity:
+        activity += "\n\n" + activity_notes(public_activity)
+    activity += "\n\n" + link
     return (
         "<!-- Generated by scripts/render_cards.py from scripts/profile.md and GitHub data. -->\n\n"
         + source.replace(marker, activity)
@@ -178,7 +118,7 @@ def sample_days() -> list[tuple[date, int]]:
     return [(start + timedelta(days=offset), rng.choice((0, 0, 0, 1, 2, 5))) for offset in range(365)]
 
 
-def artwork_preview(hero: str, activity: str, sample: bool) -> None:
+def artwork_preview(hero: str, activity: str, mix: str | None, sample: bool) -> None:
     label = "Artwork preview with fixture activity" if sample else "Still Building artwork preview"
     illustrations = ("orchestrate.svg", "ghostaudit.svg", "goalguard.svg", "revenue-recovery.svg")
     images = "\n".join(
@@ -188,6 +128,10 @@ def artwork_preview(hero: str, activity: str, sample: bool) -> None:
     # Isolate inline SVGs so the hero and activity can reuse IDs safely.
     hero_uri = base64.b64encode(hero.encode()).decode("ascii")
     chart_uri = base64.b64encode(activity.encode()).decode("ascii")
+    mix_figure = ""
+    if mix:
+        mix_uri = base64.b64encode(mix.encode()).decode("ascii")
+        mix_figure = f'<figure><img src="data:image/svg+xml;base64,{mix_uri}" alt="Public contribution mix"></figure>'
     (OUT / "preview.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         f'<title>{label}</title>'
@@ -196,7 +140,7 @@ def artwork_preview(hero: str, activity: str, sample: bool) -> None:
         f'<h1>{label}</h1>'
         f'<figure><img src="data:image/svg+xml;base64,{hero_uri}" alt="Still Building masthead"></figure>'
         f'{images}'
-        f'<figure><img src="data:image/svg+xml;base64,{chart_uri}" alt="Monthly activity graph"></figure></html>',
+        f'<figure><img src="data:image/svg+xml;base64,{chart_uri}" alt="Contribution calendar"></figure>{mix_figure}</html>',
         encoding="utf-8",
     )
 
@@ -204,26 +148,29 @@ def artwork_preview(hero: str, activity: str, sample: bool) -> None:
 def main() -> None:
     static = os.environ.get("STATIC") == "1"
     sample = os.environ.get("SAMPLE") == "1"
+    public_activity = None
     if sample:
         print("SAMPLE=1: fixture activity written only to cards/preview.html.")
         days = sample_days()
     else:
         try:
-            login, days = load_snapshot()
+            login, days, public_activity = load_snapshot()
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"Cannot use contribution snapshot {DATA_FILE}: {error}") from error
 
     cards = hero_cards(static)
-    cards["activity.svg"], monthly_counts = render_activity(days)
+    cards["activity.svg"] = calendar(days)
+    if public_activity:
+        cards["activity-mix.svg"] = activity_mix(public_activity["mix"])
     OUT.mkdir(exist_ok=True)
     if not sample:
-        markdown = readme(login, days, monthly_counts)
+        markdown = readme(login, days, public_activity)
         for name, svg in cards.items():
             (OUT / name).write_text(svg, encoding="utf-8")
             print(f"cards/{name}: {len(svg.encode()):,} bytes")
         (ROOT / "README.md").write_text(markdown, encoding="utf-8")
     if static or sample:
-        artwork_preview(cards["hero.svg"], cards["activity.svg"], sample)
+        artwork_preview(cards["hero.svg"], cards["activity.svg"], cards.get("activity-mix.svg"), sample)
 
 
 if __name__ == "__main__":

@@ -85,9 +85,31 @@ A voice-based prototype that helps repair technicians turn spoken updates into s
 
 ## Development log
 
-**115 contributions across 33 active days** · Nov 30, 2025 – Nov 29, 2026
+**117 contributions across 34 active days** · Nov 30, 2025 – Nov 30, 2026
 
-![Monthly GitHub contribution counts. Nov 2025: 0, Dec 2025: 0, Jan 2026: 0, Feb 2026: 0, Mar 2026: 0, Apr 2026: 16, May 2026: 0, Jun 2026: 0, Jul 2026: 0, Aug 2026: 10, Sep 2026: 34, Oct 2026: 18, Nov 2026: 37.](cards/activity.svg)
+![GitHub contribution calendar. Each square represents one day, with brighter squares for higher activity.](cards/activity.svg)
+
+**Public contribution mix** · Nov 30, 2025 – Nov 30, 2026
+
+94% commits · 6% pull requests · 0% issues · 0% code reviews
+
+![Percentage split between commits, pull requests, issues and code reviews.](cards/activity-mix.svg)
+
+**Public repository activity** · Nov 1, 2026 – Nov 30, 2026
+
+32 commits across 5 repos · 5 pull requests opened across 3 repos · 2 repos created
+
+<details>
+<summary>Repository breakdown</summary>
+
+- [ankitks1209/Expense-tracker](https://github.com/ankitks1209/Expense-tracker) · 11 commits
+- [ankitks1209/GoalGuard-ai](https://github.com/ankitks1209/GoalGuard-ai) · 8 commits · 1 pull request (1 merged)
+- [ankitks1209/bolparchi-ai](https://github.com/ankitks1209/bolparchi-ai) · 7 commits · created Nov 2, 2026
+- [ankitks1209/ankitks1209](https://github.com/ankitks1209/ankitks1209) · 4 commits · created Nov 11, 2026
+- [ankitks1209/ai-revenue-recovery](https://github.com/ankitks1209/ai-revenue-recovery) · 2 commits · 3 pull requests (2 open, 1 merged)
+- [ankitks1209/NetShield-ai](https://github.com/ankitks1209/NetShield-ai) · 1 pull request (1 open)
+
+</details>
 
 [View GitHub activity](https://github.com/ankitks1209)
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="151" viewBox="0 0 900 151" role="img" aria-labelledby="title desc">
+  <title id="title">Public contribution mix</title>
+  <desc id="desc">94% commits · 6% pull requests · 0% issues · 0% code reviews</desc>
+  <rect x=".5" y=".5" width="899" height="150" fill="#20221F" stroke="#6D7166"/>
+  <rect x="32" y="108" width="836" height="21" fill="#363936"/>
+  <text x="32" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Commits</text>
+  <text x="32" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#9AAFFF">94%</text>
+  <rect x="32.000" y="108" width="785.840" height="21" fill="#9AAFFF"/>
+  <text x="245" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Pull requests</text>
+  <text x="245" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#E16640">6%</text>
+  <rect x="817.840" y="108" width="50.160" height="21" fill="#E16640"/>
+  <text x="458" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Issues</text>
+  <text x="458" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#F3F0E8">0%</text>
+  <text x="671" y="39" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Code reviews</text>
+  <text x="671" y="88" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#F3F0E8">0%</text>
+</svg>
