@@ -7,7 +7,7 @@
     DATA_FILE=path python scripts/render_cards.py   use an alternate GitHub snapshot
 
 Edit scripts/profile.md for the written content, scripts/editorial-hero.svg for
-the masthead, and the three project illustrations directly in cards/.
+the masthead, and the award and project illustrations directly in cards/.
 """
 from __future__ import annotations
 
@@ -31,8 +31,7 @@ DATA_FILE = Path(os.environ.get("DATA_FILE", ROOT / "data" / "contributions.json
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 GRAPHITE = "#20221F"
 PAPER = "#F3F0E8"
-BLUE = "#2848CD"
-RULE = "#D9D5CA"
+RULE = "#6D7166"
 MOTION = """
     @media (prefers-reduced-motion: no-preference) {
       .orbit-turn{animation:orbit 4.5s linear}
@@ -96,10 +95,10 @@ def format_date(day: date) -> str:
 def render_activity(days: list[tuple[date, int]]) -> tuple[str, str]:
     if not days:
         return (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="56" viewBox="0 0 500 56" role="img" aria-labelledby="title">\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="76" viewBox="0 0 900 76" role="img" aria-labelledby="title">\n'
             f'  <title id="title">No contribution snapshot available</title>\n'
-            f'  <rect width="500" height="56" fill="{PAPER}"/>\n'
-            f'  <text x="18" y="35" fill="{GRAPHITE}" font-family="Arial,sans-serif" font-size="20">No contribution snapshot available</text>\n'
+            f'  <rect width="900" height="76" fill="{GRAPHITE}"/>\n'
+            f'  <text x="18" y="48" fill="{PAPER}" font-family="Arial,sans-serif" font-size="32">No contribution snapshot available</text>\n'
             f'</svg>\n',
             "",
         )
@@ -110,33 +109,39 @@ def render_activity(days: list[tuple[date, int]]) -> tuple[str, str]:
     months = list(monthly.items())
     series = ", ".join(f"{MONTHS[month - 1]} {year}: {count}" for (year, month), count in months)
     maximum = max(1, max(monthly.values()))
-    step = 448 / len(months)
-    bar_width = min(22, step * .65)
+    step = 828 / len(months)
+    bar_width = min(34, step * .60)
     body = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="112" viewBox="0 0 500 112" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="184" viewBox="0 0 900 184" role="img" aria-labelledby="title desc">',
         '  <title id="title">Monthly GitHub contributions</title>',
         f'  <desc id="desc">{series}</desc>',
-        f'  <rect x=".5" y=".5" width="499" height="111" fill="{PAPER}" stroke="{RULE}"/>',
-        f'  <path d="M18 27H482M18 54H482" fill="none" stroke="{RULE}" stroke-dasharray="2 3"/>',
-        f'  <path d="M18 81H482" fill="none" stroke="{GRAPHITE}" stroke-width=".9"/>',
+        f'  <rect x=".5" y=".5" width="899" height="183" fill="{GRAPHITE}" stroke="{RULE}"/>',
+        f'  <path d="M30 48H870M30 86H870" fill="none" stroke="{RULE}" stroke-dasharray="2 3"/>',
+        f'  <path d="M30 124H870" fill="none" stroke="{PAPER}" stroke-width=".9"/>',
     ]
     for index, ((year, month), count) in enumerate(months):
-        center = 26 + step * (index + .5)
+        center = 36 + step * (index + .5)
         month_name = MONTHS[month - 1]
         if count:
-            height = max(2, (count / maximum) * 54)
+            height = max(2, (count / maximum) * 76)
+            top = 124 - height
             body.append(
-                f'  <rect x="{center - bar_width / 2:.2f}" y="{81 - height:.2f}" '
-                f'width="{bar_width:.2f}" height="{height:.2f}" fill="{BLUE}">'
+                f'  <rect x="{center - bar_width / 2:.2f}" y="{top:.2f}" '
+                f'width="{bar_width:.2f}" height="{height:.2f}" fill="#9AAFFF">'
                 f'<title>{month_name} {year}: {count}</title></rect>'
             )
+            if len(months) <= 13:
+                body.append(
+                    f'  <text x="{center:.2f}" y="{top - 9:.2f}" text-anchor="middle" '
+                    f'font-family="Arial,sans-serif" font-size="25" fill="{PAPER}">{count:,}</text>'
+                )
         else:
-            body.append(f'  <path d="M{center - 2:.2f} 76h4" stroke="{GRAPHITE}" stroke-width="1.15"/>')
+            body.append(f'  <path d="M{center - 2:.2f} 115h4" stroke="{PAPER}" stroke-width="1.15"/>')
         if index in (0, len(months) - 1) or (index % 3 == 0 and index < len(months) - 2):
             label = f"{month_name} {str(year)[-2:]}" if len(months) <= 6 else month_name
             body.append(
-                f'  <text x="{center:.2f}" y="103" text-anchor="middle" font-family="Arial,sans-serif" '
-                f'font-size="20" fill="{GRAPHITE}">{label}</text>'
+                f'  <text x="{center:.2f}" y="163" text-anchor="middle" font-family="Arial,sans-serif" '
+                f'font-size="32" fill="{PAPER}">{label}</text>'
             )
     body.append("</svg>")
     return "\n".join(body) + "\n", series
@@ -175,7 +180,7 @@ def sample_days() -> list[tuple[date, int]]:
 
 def artwork_preview(hero: str, activity: str, sample: bool) -> None:
     label = "Artwork preview with fixture activity" if sample else "Still Building artwork preview"
-    illustrations = ("ghostaudit.svg", "goalguard.svg", "revenue-recovery.svg")
+    illustrations = ("orchestrate.svg", "ghostaudit.svg", "goalguard.svg", "revenue-recovery.svg")
     images = "\n".join(
         f'<figure><img src="{name}" alt="{html.escape(name.removesuffix(".svg"))}"></figure>'
         for name in illustrations
@@ -186,7 +191,7 @@ def artwork_preview(hero: str, activity: str, sample: bool) -> None:
     (OUT / "preview.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
         f'<title>{label}</title>'
-        '<style>body{margin:24px auto;padding:0 16px;max-width:780px;font:16px system-ui}'
+        '<style>body{margin:24px auto;padding:0 16px;max-width:900px;font:16px system-ui}'
         'figure{margin:24px 0}img{display:block;max-width:100%;height:auto}</style>'
         f'<h1>{label}</h1>'
         f'<figure><img src="data:image/svg+xml;base64,{hero_uri}" alt="Still Building masthead"></figure>'

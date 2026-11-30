@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="160" viewBox="0 0 900 160" role="img" aria-labelledby="title desc">
+  <title id="title">HackerRank Orchestrate result</title>
+  <desc id="desc">Rank 31 of 4,090, top 1 percent, silver medal, score 82.4 out of 100.</desc>
+  <rect width="900" height="160" fill="#F3F0E8"/>
+  <path d="M0 0H368L348 160H0Z" fill="#2848CD"/>
+  <path d="M400 26v108M662 26v108" stroke="#B6B3A9" stroke-dasharray="2 4"/>
+  <g font-family="Arial,sans-serif" fill="#20221F" font-size="29">
+    <text x="35" y="48" fill="#F3F0E8">Rank · Top 1%</text>
+    <text x="430" y="48">Final score</text>
+    <text x="696" y="48">Medal</text>
+    <text x="35" y="121" fill="#F3F0E8" font-size="72" font-weight="700">31</text>
+    <text x="136" y="121" fill="#F3F0E8" font-size="37">/ 4,090</text>
+    <text x="430" y="121" fill="#2848CD" font-size="65" font-weight="700">82.4</text>
+    <text x="581" y="121" font-size="27">/ 100</text>
+    <text x="696" y="121" font-size="56" font-weight="700">Silver</text>
+  </g>
+  <circle cx="840" cy="39" r="12" fill="none" stroke="#2848CD" stroke-width="2"/>
+  <circle cx="840" cy="39" r="6.5" fill="#E16640"/>
+  <path d="M.5.5H899.5V159.5H.5Z" fill="none" stroke="#B6B3A9"/>
+</svg>

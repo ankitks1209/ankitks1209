@@ -1,21 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="158" viewBox="0 0 500 158" role="img" aria-labelledby="title desc">
-  <title id="title">GoalGuard approval gates</title>
-  <desc id="desc">A purchase proposal must pass a budget check and receive owner approval before sandbox checkout.</desc>
-  <rect x=".5" y=".5" width="499" height="157" fill="#F3F0E8" stroke="#D9D5CA"/>
-  <path d="M71 70H462m-7-6 7 6-7 6" fill="none" stroke="#2848CD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24 47h64l11 11v35H24Z" fill="#F3F0E8" stroke="#20221F" stroke-width="1.5"/>
-  <path d="M88 47v11h11M35 64h39m-39 9h52m-52 9h32" fill="none" stroke="#716E64" stroke-width="1.15"/>
-  <path d="M138 46H213V94H138Z" fill="#F3F0E8" stroke="#2848CD" stroke-width="1.7"/>
-  <path d="M148 60h54m-54 10h43m-43 10h32" fill="none" stroke="#2848CD" stroke-width="2"/>
-  <path d="M253 46H328V94H253Z" fill="#F3F0E8" stroke="#2848CD" stroke-width="1.7"/>
-  <circle cx="291" cy="70" r="15" fill="none" stroke="#E16640" stroke-width="1.8"/>
-  <path d="m284 70 5 5 9-11" fill="none" stroke="#20221F" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M372 48H454V92H372Z" fill="#2848CD"/>
-  <path d="M387 65H439M387 76H413" fill="none" stroke="#F3F0E8" stroke-width="1.8"/>
-  <g font-family="Arial,sans-serif" font-size="20" fill="#20221F" text-anchor="middle">
-    <text x="60" y="121">Proposal</text>
-    <text x="175" y="121">Budget</text><text x="175" y="144">check</text>
-    <text x="291" y="121">Owner</text><text x="291" y="144">approval</text>
-    <text x="413" y="121">Sandbox</text><text x="413" y="144">checkout</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="173" viewBox="0 0 900 173" role="img" aria-labelledby="title desc">
+  <title id="title">GoalGuard purchase approval</title>
+  <desc id="desc">A purchase proposal passes through the budget check and requires owner approval before sandbox checkout.</desc>
+  <rect width="900" height="173" fill="#F3F0E8"/>
+  <path d="M0 0H900V173H0Z" fill="none" stroke="#B6B3A9" stroke-width="2"/>
+  <path d="M212 26V147m212-121V147m213-121V147" stroke="#B6B3A9" stroke-dasharray="2 4"/>
+  <path d="M76 66H833m-11-8 11 8-11 8" fill="none" stroke="#2848CD" stroke-width="2"/>
+  <g fill="#F3F0E8" stroke="#2848CD" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M68 44h65l13 13v32H68Z"/>
+    <rect x="278" y="44" width="79" height="45" rx="2"/>
+    <rect x="491" y="44" width="79" height="45" rx="2"/>
+    <rect x="714" y="44" width="94" height="45" rx="2" fill="#2848CD"/>
+  </g>
+  <path d="M133 44v13h13M79 63h45M79 75h56M289 57h56M289 66h40M289 75h26" fill="none" stroke="#2848CD" stroke-width="2"/>
+  <circle cx="531" cy="66" r="15" fill="none" stroke="#9E3D25" stroke-width="2"/>
+  <path d="m523 66 5 5 10-11" fill="none" stroke="#20221F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M728 62h65m-65 13h36" stroke="#F3F0E8" stroke-width="2"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#20221F">
+    <text x="107" y="139">Proposal</text>
+    <text x="318" y="123">Budget</text><text x="318" y="155">check</text>
+    <text x="531" y="123">Owner</text><text x="531" y="155">approval</text>
+    <text x="761" y="123">Sandbox</text><text x="761" y="155">checkout</text>
   </g>
 </svg>

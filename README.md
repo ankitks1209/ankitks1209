@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="cards/hero.svg">
-  <img src="cards/hero-static.svg" alt="Still building. Software, experiments and the lessons learned along the way. A hand-drawn orbital sketch.">
+  <img src="cards/hero-static.svg" alt="Still building. Software, experiments and field notes. A cobalt and graphite cover with an engraved orbital sketch.">
 </picture>
 
 # Ankit Singh
@@ -11,34 +11,21 @@
 
 **[Explore my portfolio ↗](https://still-building.ankitksingh1209.workers.dev/)** · [LinkedIn](https://www.linkedin.com/in/ankit-singh1209/) · [HackerRank](https://www.hackerrank.com/profile/ankitworks09) · [Repositories](https://github.com/ankitks1209?tab=repositories)
 
-## 01 / A little about me
+I'm a final-year Electronics and Computer Engineering student at MBM University, Jodhpur. I build software for problems where the rules matter: auditing evidence, handling payment failures, and deciding when a person needs to step in.
 
-I'm a final-year Electronics and Computer Engineering student at MBM University, Jodhpur.
+## HackerRank Orchestrate
 
-I enjoy building things, understanding how they work and figuring out why they sometimes don't. My projects have taken me through network security, financial systems, automation and artificial intelligence.
+**October 2026 · Silver medal · 31st out of 4,090 · Top 1% · 82.4/100**
 
-Lately, I've been paying more attention to the decisions behind software. What should a system be allowed to do? How does it handle mistakes? How can we test its behaviour?
+[![View the official Orchestrate result](cards/orchestrate.svg)](https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists/leaderboard?username=ankitworks09)
 
-## 02 / Milestones
+[Official leaderboard](https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists/leaderboard?username=ankitworks09) · [How I built the solver](https://still-building.ankitksingh1209.workers.dev/orchestrate)
 
-**HackerRank Orchestrate · October 2026**
-
-**Silver medal · Rank 31 out of 4,090 · Top 1% · Score 82.4/100**
-
-Built a deletion-audit solver that applies policy using only the evidence available at the requested cutoff.
-
-[Official leaderboard](https://www.hackerrank.com/contests/hackerrank-orchestrate-october26/challenges/ghost-data-still-exists/leaderboard?username=ankitworks09) · [Read the case study](https://still-building.ankitksingh1209.workers.dev/orchestrate)
-
-- **Infosys Springboard** — Completed an [AI/ML internship project](https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/a57d1ec7-f7f7-4a02-808c-77872b2b5b89/ecdaff39-32f5-471a-bb38-f47bd1c3a719.pdf) on network anomaly detection.
-- **DRDO** — Worked on [simulated-data analysis](https://still-building.ankitksingh1209.workers.dev/about.html).
-- **Reckon 6.0** — [Team lead](https://still-building.ankitksingh1209.workers.dev/about.html).
-- **IIT Roorkee Productathon AI** — Technical lead for [Content Coach](https://still-building.ankitksingh1209.workers.dev/project.html?project=coach).
-
-## 03 / Selected work
+## Selected work
 
 ### GhostAudit
 
-How do you verify a deletion claim without using evidence from the future? I built a solver for HackerRank Orchestrate that enforces the audit cutoff and applies deterministic policies to evidence.
+A deletion-audit solver built for HackerRank Orchestrate. It applies deterministic policy to the evidence available at the requested cutoff, so reviewers can trace what informed each verdict.
 
 ![Audit timeline showing that only evidence on or before the cutoff feeds the verdict.](cards/ghostaudit.svg)
 
@@ -72,7 +59,7 @@ A voice-based prototype that helps repair technicians turn spoken updates into s
 - [Enma](https://github.com/ankitks1209/Expense-tracker) — Natural language expense tracking.
 - [Content Coach](https://github.com/ankitks1209/Content-Chat-Bot) — Helps creators turn briefs into content ideas.
 
-## 04 / Field notes
+## Field notes
 
 **My first agent didn't qualify.** The Razorpay buildathon made me question how much authority an automated system should have and where human judgment belongs.
 
@@ -80,22 +67,23 @@ A voice-based prototype that helps repair technicians turn spoken updates into s
 
 **Building a better way to build.** I'm experimenting with reusable workflows for planning, implementation and verification. I want my tools to help me make better engineering decisions.
 
-## 05 / My toolkit
+## Experience
+
+- **Infosys Springboard** — Completed an [AI/ML internship project](https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/a57d1ec7-f7f7-4a02-808c-77872b2b5b89/ecdaff39-32f5-471a-bb38-f47bd1c3a719.pdf) on network anomaly detection.
+- **DRDO** — Worked on [simulated-data analysis](https://still-building.ankitksingh1209.workers.dev/about.html).
+- **Reckon 6.0** — [Team lead](https://still-building.ankitksingh1209.workers.dev/about.html).
+- **IIT Roorkee Productathon AI** — Technical lead for [Content Coach](https://still-building.ankitksingh1209.workers.dev/project.html?project=coach).
+
+## Tools and learning
 
 - **Software development** · Python, JavaScript, TypeScript, FastAPI, React
 - **Data and persistence** · SQL, SQLite, data analysis
 - **AI and automation** · LLMs, agent workflows, tool calling
 - **Engineering practices** · Git, testing, evaluation, automation
 
-## 06 / Currently exploring
+**Currently exploring** · Context engineering, retrieval-augmented generation, agent memory, and how to evaluate AI applications.
 
-Context engineering, retrieval-augmented generation, agent memory, reliable software systems and better approaches to evaluating AI applications.
-
-## 07 / Beyond the code
-
-Outside engineering, I enjoy photography, visual storytelling and exploring the creative side of technology.
-
-## 08 / Development log
+## Development log
 
 **115 contributions across 33 active days** · Nov 30, 2025 – Nov 29, 2026
 
@@ -105,6 +93,6 @@ Outside engineering, I enjoy photography, visual storytelling and exploring the 
 
 ---
 
-**Still building.**
+Outside engineering, I enjoy photography and visual storytelling.
 
 [Explore my portfolio](https://still-building.ankitksingh1209.workers.dev/)
