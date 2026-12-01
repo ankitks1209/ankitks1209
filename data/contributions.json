@@ -1,13 +1,9 @@
 {
  "login": "ankitks1209",
  "name": "Ankit Singh",
- "to": "2026-11-30",
+ "to": "2026-12-01",
  "total": 123,
  "days": [
-  {
-   "date": "2025-12-01",
-   "count": 0
-  },
   {
    "date": "2025-12-02",
    "count": 0
@@ -1463,6 +1459,10 @@
   {
    "date": "2026-11-30",
    "count": 8
+  },
+  {
+   "date": "2026-12-01",
+   "count": 0
   }
  ],
  "pinned": [
@@ -1532,54 +1532,14 @@
   }
  ],
  "activity": {
-  "from": "2025-12-01",
-  "to": "2026-11-30",
+  "from": "2025-12-02",
+  "to": "2026-12-01",
   "mix": {
    "commits": 93,
    "pullRequests": 7,
    "issues": 0,
    "reviews": 0
   },
-  "repositories": {
-   "ankitks1209/ai-revenue-recovery": {
-    "commits": 2,
-    "pullRequests": 3,
-    "pullRequestStates": {
-     "merged": 1,
-     "open": 2
-    }
-   },
-   "ankitks1209/ankitks1209": {
-    "commits": 7,
-    "created": "2026-11-11"
-   },
-   "ankitks1209/bolparchi-ai": {
-    "commits": 7,
-    "created": "2026-11-02"
-   },
-   "ankitks1209/Expense-tracker": {
-    "commits": 11
-   },
-   "ankitks1209/GoalGuard-ai": {
-    "commits": 8,
-    "pullRequests": 1,
-    "pullRequestStates": {
-     "merged": 1
-    }
-   },
-   "ankitks1209/NetShield-ai": {
-    "pullRequests": 1,
-    "pullRequestStates": {
-     "open": 1
-    }
-   },
-   "ankitks1209/Side-quest": {
-    "commits": 2,
-    "pullRequests": 1,
-    "pullRequestStates": {
-     "merged": 1
-    }
-   }
-  }
+  "repositories": {}
  }
 }

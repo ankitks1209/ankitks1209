@@ -1,60 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="492" viewBox="0 0 900 492" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="148" viewBox="0 0 900 148" role="img" aria-labelledby="title desc">
   <title id="title">Public repository activity</title>
-  <desc id="desc">Nov 2026. Commits, pull requests and creation dates are listed in the expandable repository breakdown.</desc>
-  <rect x=".5" y=".5" width="899" height="491" fill="#20221F" stroke="#6D7166"/>
+  <desc id="desc">Dec 2026: no public repository activity recorded.</desc>
+  <rect x=".5" y=".5" width="899" height="147" fill="#20221F" stroke="#6D7166"/>
   <defs><clipPath id="repository-name"><rect x="82" width="323" height="900"/></clipPath></defs>
   <rect x="1" y="1" width="898" height="60" fill="#2848CD"/>
   <text x="29" y="40" font-family="Georgia,serif" font-size="35" fill="#F3F0E8">Repository activity</text>
-  <text x="871" y="38" text-anchor="end" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Nov 2026</text>
-  <text x="76" y="98" text-anchor="start" font-family="Arial,sans-serif" font-size="26" fill="#D0D2C8">Repository</text>
-  <text x="467" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#D0D2C8">Commits</text>
-  <text x="638" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#D0D2C8">Pull requests</text>
-  <text x="817" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#D0D2C8">Created</text>
-  <path d="M31 116H869M42 127V457" stroke="#73796D"/>
-  <path d="M42 134q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
-  <circle cx="65" cy="150" r="4" fill="#9AAFFF"/>
-  <text x="84" y="158" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">Expense-tracker</text>
-  <text x="467" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">11</text>
-  <text x="638" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">—</text>
-  <text x="817" y="158" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">—</text>
-  <path d="M76 176H869" stroke="#53574E"/>
-  <path d="M42 188q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
-  <circle cx="65" cy="204" r="4" fill="#9AAFFF"/>
-  <text x="84" y="212" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">GoalGuard-ai</text>
-  <text x="467" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">8</text>
-  <text x="638" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">1</text>
-  <text x="817" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">—</text>
-  <path d="M76 230H869" stroke="#53574E"/>
-  <text x="638" y="223" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#D0D2C8">1 merged</text>
-  <path d="M42 242q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
-  <circle cx="65" cy="258" r="4" fill="#9AAFFF"/>
-  <text x="84" y="266" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">ankitks1209</text>
-  <text x="467" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">7</text>
-  <text x="638" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">—</text>
-  <text x="817" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">Nov 11</text>
-  <path d="M76 284H869" stroke="#53574E"/>
-  <path d="M42 296q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
-  <circle cx="65" cy="312" r="4" fill="#9AAFFF"/>
-  <text x="84" y="320" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">bolparchi-ai</text>
-  <text x="467" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">7</text>
-  <text x="638" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">—</text>
-  <text x="817" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">Nov 2</text>
-  <path d="M76 338H869" stroke="#53574E"/>
-  <path d="M42 350q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
-  <circle cx="65" cy="366" r="4" fill="#9AAFFF"/>
-  <text x="84" y="374" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">ai-revenue-recovery</text>
-  <text x="467" y="374" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">2</text>
-  <text x="638" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">3</text>
-  <text x="817" y="374" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">—</text>
-  <path d="M76 392H869" stroke="#53574E"/>
-  <text x="638" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#D0D2C8">2 open, 1 merged</text>
-  <path d="M42 404q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
-  <circle cx="65" cy="420" r="4" fill="#9AAFFF"/>
-  <text x="84" y="428" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">Side-quest</text>
-  <text x="467" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">2</text>
-  <text x="638" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">1</text>
-  <text x="817" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">—</text>
-  <path d="M76 446H869" stroke="#53574E"/>
-  <text x="638" y="439" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#D0D2C8">1 merged</text>
-  <text x="84" y="473" font-family="Arial,sans-serif" font-size="23" fill="#F3F0E8">Showing 6 of 7 repositories</text>
+  <text x="871" y="38" text-anchor="end" font-family="Arial,sans-serif" font-size="29" fill="#F3F0E8">Dec 2026</text>
+  <text x="30" y="118" font-family="Arial,sans-serif" font-size="27" fill="#F3F0E8">No public repository activity recorded</text>
 </svg>
