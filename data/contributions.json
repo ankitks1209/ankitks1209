@@ -1,13 +1,9 @@
 {
  "login": "ankitks1209",
  "name": "Ankit Singh",
- "to": "2026-12-04",
- "total": 127,
+ "to": "2026-12-05",
+ "total": 154,
  "days": [
-  {
-   "date": "2025-12-05",
-   "count": 0
-  },
   {
    "date": "2025-12-06",
    "count": 0
@@ -1462,7 +1458,11 @@
   },
   {
    "date": "2026-12-04",
-   "count": 0
+   "count": 19
+  },
+  {
+   "date": "2026-12-05",
+   "count": 8
   }
  ],
  "pinned": [
@@ -1483,9 +1483,25 @@
    "language": "Python"
   },
   {
+   "name": "NetShield-ai",
+   "description": "An AI-powered network anomaly detection platform that continuously monitors traffic, predicts intrusions, and generates real-time threat alerts.",
+   "url": "https://github.com/ankitks1209/NetShield-ai",
+   "stars": 0,
+   "forks": 0,
+   "language": "JavaScript"
+  },
+  {
    "name": "ai-revenue-recovery",
    "description": "AI-powered failed-payment revenue recovery agent \u2014 Phase 1 foundation with synthetic data, classification, bounded recovery policies, and decision preview.",
    "url": "https://github.com/ankitks1209/ai-revenue-recovery",
+   "stars": 0,
+   "forks": 0,
+   "language": "Python"
+  },
+  {
+   "name": "Expense-tracker",
+   "description": "ExpenseBot(Enma) \u2014 AI-powered Expense Tracker, Type expenses in plain English. AI extracts the details. Dashboard shows you the trends.",
+   "url": "https://github.com/ankitks1209/Expense-tracker",
    "stars": 0,
    "forks": 0,
    "language": "Python"
@@ -1507,22 +1523,6 @@
    "language": "TypeScript"
   },
   {
-   "name": "Expense-tracker",
-   "description": "ExpenseBot(Enma) \u2014 AI-powered Expense Tracker, Type expenses in plain English. AI extracts the details. Dashboard shows you the trends.",
-   "url": "https://github.com/ankitks1209/Expense-tracker",
-   "stars": 0,
-   "forks": 0,
-   "language": "Python"
-  },
-  {
-   "name": "NetShield-ai",
-   "description": "An AI-powered network anomaly detection platform that continuously monitors traffic, predicts intrusions, and generates real-time threat alerts.",
-   "url": "https://github.com/ankitks1209/NetShield-ai",
-   "stars": 0,
-   "forks": 0,
-   "language": "JavaScript"
-  },
-  {
    "name": "bolparchi-ai",
    "description": "Bolo. Dekho. Confirm karo. A voice-assisted prototype that turns a Hinglish visit update into a reviewed service record. Prototype with fictional data \u2014 not a production service.",
    "url": "https://github.com/ankitks1209/bolparchi-ai",
@@ -1540,8 +1540,8 @@
   }
  ],
  "activity": {
-  "from": "2025-12-05",
-  "to": "2026-12-04",
+  "from": "2025-12-06",
+  "to": "2026-12-05",
   "mix": {
    "commits": 93,
    "pullRequests": 7,
@@ -1550,10 +1550,14 @@
   },
   "repositories": {
    "ankitks1209/ai-revenue-recovery": {
-    "commits": 1
+    "commits": 1,
+    "pullRequests": 2,
+    "pullRequestStates": {
+     "open": 2
+    }
    },
    "ankitks1209/ghostproof": {
-    "commits": 1,
+    "commits": 26,
     "created": "2026-12-03"
    }
   }
