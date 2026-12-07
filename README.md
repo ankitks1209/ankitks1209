@@ -85,17 +85,17 @@ A voice-based prototype that helps repair technicians turn spoken updates into s
 
 ## Development log
 
-**154 contributions across 37 active days** · Dec 7, 2025 – Dec 6, 2026
+**154 contributions across 37 active days** · Dec 8, 2025 – Dec 7, 2026
 
 ![GitHub contribution calendar. Each square represents one day, with brighter squares for higher activity.](cards/activity.svg)
 
-**Public contribution mix** · Dec 7, 2025 – Dec 6, 2026
+**Public contribution mix** · Dec 8, 2025 – Dec 7, 2026
 
 93% commits · 7% pull requests · 0% issues · 0% code reviews
 
 ![Git-style branches sized by the share of commits, pull requests, issues and code reviews.](cards/activity-mix.svg)
 
-**Public repository activity** · Dec 1, 2026 – Dec 6, 2026
+**Public repository activity** · Dec 1, 2026 – Dec 7, 2026
 
 27 commits across 2 repos · 2 pull requests opened across 1 repo · 1 repo created
 
