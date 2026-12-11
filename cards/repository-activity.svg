@@ -20,17 +20,17 @@
   <path d="M76 176H869" stroke="#53574E"/>
   <path d="M42 188q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
   <circle cx="65" cy="204" r="4" fill="#9AAFFF"/>
-  <text x="84" y="212" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">ai-revenue-recovery</text>
-  <text x="467" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">1</text>
-  <text x="638" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">2</text>
-  <text x="817" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">—</text>
+  <text x="84" y="212" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">recall-relay</text>
+  <text x="467" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">2</text>
+  <text x="638" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">—</text>
+  <text x="817" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">Dec 9</text>
   <path d="M76 230H869" stroke="#53574E"/>
-  <text x="638" y="223" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#D0D2C8">2 open</text>
   <path d="M42 242q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
   <circle cx="65" cy="258" r="4" fill="#9AAFFF"/>
-  <text x="84" y="266" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">recall-relay</text>
+  <text x="84" y="266" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">ai-revenue-recovery</text>
   <text x="467" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">1</text>
-  <text x="638" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">—</text>
-  <text x="817" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">Dec 9</text>
+  <text x="638" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">2</text>
+  <text x="817" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">—</text>
   <path d="M76 284H869" stroke="#53574E"/>
+  <text x="638" y="277" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#D0D2C8">2 open</text>
 </svg>
