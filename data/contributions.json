@@ -1,13 +1,9 @@
 {
  "login": "ankitks1209",
  "name": "Ankit Singh",
- "to": "2026-12-12",
- "total": 158,
+ "to": "2026-12-13",
+ "total": 245,
  "days": [
-  {
-   "date": "2025-12-13",
-   "count": 0
-  },
   {
    "date": "2025-12-14",
    "count": 0
@@ -1458,11 +1454,15 @@
   },
   {
    "date": "2026-12-11",
-   "count": 1
+   "count": 3
   },
   {
    "date": "2026-12-12",
-   "count": 1
+   "count": 2
+  },
+  {
+   "date": "2026-12-13",
+   "count": 84
   }
  ],
  "pinned": [
@@ -1474,6 +1474,14 @@
   "hackerrank-orchestrate-october26"
  ],
  "repos": [
+  {
+   "name": "incubyte-event-booking",
+   "description": "",
+   "url": "https://github.com/ankitks1209/incubyte-event-booking",
+   "stars": 0,
+   "forks": 0,
+   "language": "Python"
+  },
   {
    "name": "recall-relay",
    "description": "",
@@ -1548,11 +1556,11 @@
   }
  ],
  "activity": {
-  "from": "2025-12-13",
-  "to": "2026-12-12",
+  "from": "2025-12-14",
+  "to": "2026-12-13",
   "mix": {
-   "commits": 93,
-   "pullRequests": 7,
+   "commits": 96,
+   "pullRequests": 4,
    "issues": 0,
    "reviews": 0
   },
@@ -1567,6 +1575,10 @@
    "ankitks1209/ghostproof": {
     "commits": 26,
     "created": "2026-12-03"
+   },
+   "ankitks1209/incubyte-event-booking": {
+    "commits": 87,
+    "created": "2026-12-12"
    },
    "ankitks1209/recall-relay": {
     "commits": 2,
