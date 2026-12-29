@@ -28,7 +28,7 @@
   <path d="M42 242q0 16 14 16h8" fill="none" stroke="#73796D" stroke-width="1.5"/>
   <circle cx="65" cy="258" r="4" fill="#9AAFFF"/>
   <text x="84" y="266" font-family="Arial,sans-serif" font-size="28" fill="#F3F0E8" clip-path="url(#repository-name)">DealRescue</text>
-  <text x="467" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">3</text>
+  <text x="467" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#9AAFFF">4</text>
   <text x="638" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#F3F0E8">—</text>
   <text x="817" y="266" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#F3F0E8">Dec 23</text>
   <path d="M76 284H869" stroke="#53574E"/>
